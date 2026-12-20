@@ -1,0 +1,34 @@
+---
+import { Code } from "astro:components";
+import sdk from "./sdk.json";
+import { repo } from "../client/icons";
+const langs = ["python","rust","javascript","java","go"] as const;
+const files = ["parse.py","main.rs","parse.js","Main.java","main.go"];
+---
+<section id="quickstart" class="install">
+ <div class="heading"><h2>快速接入</h2><span>SDK 0.1.2</span></div>
+ <div class="editor">
+  <div class="languages">
+   {sdk.map((item,i)=><button aria-pressed={i===0}>{item.name}</button>)}
+  </div>
+  {sdk.map((item,i)=><div class="snippet" hidden={i!==0}>
+   <div class="toolrow"><strong>{item.name==="Java"?"pom.xml":"安装依赖"}</strong><button>复制安装</button></div>
+   <Code code={item.install} lang={item.name==="Java"?"xml":"bash"} theme="github-light"/>
+   <div class="toolrow"><strong>{files[i]}</strong><button>复制代码</button></div>
+   <Code code={item.code} lang={langs[i]} theme="github-light"/>
+   <a href={repo+"/tree/main/"+item.path}>{item.name} 环境配置与完整示例 ↗</a>
+  </div>)}
+ </div>
+</section>
+<script>
+ import { copyText } from "../client/documents";
+ const buttons=document.querySelectorAll<HTMLButtonElement>(".languages button");
+ const panels=document.querySelectorAll<HTMLElement>(".snippet");
+ buttons.forEach((b,i)=>b.onclick=()=>{
+   buttons.forEach((tab,j)=>tab.setAttribute("aria-pressed",String(j===i)));
+   panels.forEach((panel,j)=>panel.hidden=j!==i);
+ });
+ document.querySelectorAll<HTMLButtonElement>(".toolrow button").forEach(b=>{
+   b.onclick=()=>copyText(b.parentElement!.nextElementSibling!.textContent!,b);
+ });
+</script>

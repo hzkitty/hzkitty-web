@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>在线体验 · RapidDoc · HZKitty</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/documents.css" />
+    <link rel="stylesheet" href="assets/workbench.css" />
+    <link rel="stylesheet" href="assets/bench-nav.css" />
+    <link rel="stylesheet" href="assets/visual.css" />
+  </head>
+  <body data-page="workbench">
+    <header></header>
+    <div class="bench-nav"></div>
+    <main>
+      <aside>
+        <button id="open"><span data-glyph="upload"></span>打开文件</button
+        ><input
+          type="file"
+          hidden
+          id="file"
+          accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg"
+        />
+        <p class="hint">拖入 PDF、Office、图片<br />或粘贴截图</p>
+
+        <div class="rail-label">示例文档</div>
+        <div class="presets"></div>
+        <div class="side-end">
+          <a href="rapiddoc.html"><span data-glyph="back"></span>项目主页</a>
+        </div>
+      </aside>
+      <section class="viewer">
+        <div class="toolbar">
+          <div class="file-info">
+            <span id="kind"></span><strong id="filename"></strong
+            ><small id="filesize"></small>
+          </div>
+          <div class="zoom">
+            <button data-glyph="minus" aria-label="缩小" id="minus"></button
+            ><button id="scale" title="恢复默认尺寸">100%</button
+            ><button data-glyph="plus" aria-label="放大" id="plus"></button
+            ><button data-glyph="fit" aria-label="适应窗口" id="fit"></button>
+          </div>
+        </div>
+        <div class="stage"><div class="paper"></div></div>
+        <div class="status">
+          <span id="state" role="status"></span
+          ><button hidden id="cancel">取消</button><span id="count"></span>
+          <div id="pager" hidden>
+            <button id="prev" aria-label="上一页">‹</button
+            ><input id="jump" inputmode="numeric" aria-label="跳转到原文页码" />
+            / <span id="total"></span>
+            <button id="next" aria-label="下一页">›</button>
+          </div>
+        </div>
+      </section>
+      <div
+        id="split"
+        role="separator"
+        tabindex="0"
+        aria-label="调整原文和结果宽度"
+        aria-orientation="vertical"
+        title="左右拖动调整宽度，双击恢复"
+      ></div>
+      <section class="output">
+        <div class="toolbar">
+          <div class="modes" role="group" aria-label="结果格式">
+            <button data-mode="preview">预览</button
+            ><button data-mode="md">Markdown</button
+            ><button data-mode="json">JSON</button>
+          </div>
+          <div class="export">
+            <button
+              id="configure"
+              data-glyph="settings"
+              title="解析设置"
+              aria-label="解析设置"
+              aria-haspopup="dialog"
+            ></button>
+            <button
+              id="again"
+              data-glyph="refresh"
+              title="重新解析"
+              aria-label="重新解析"
+              disabled
+            ></button>
+            <button
+              id="copy"
+              data-icon="copy"
+              aria-label="复制结果"
+              title="复制结果"
+            ></button
+            ><button id="save"><span data-glyph="download"></span>下载</button>
+          </div>
+        </div>
+        <div id="result" tabindex="0" aria-label="解析结果"></div>
+        <div class="status">
+          <span id="result-label"></span><span id="chars"></span>
+        </div>
+      </section>
+    </main>
+    <div class="mobile-bar">
+      <button id="side-toggle"><span data-glyph="folder"></span>文档</button
+      ><button id="source-toggle">原文</button
+      ><button id="result-toggle">结果</button>
+    </div>
+    <div class="drop">松开以打开文档</div>
+    <dialog></dialog>
+    <dialog id="config" aria-labelledby="config-title">
+      <form id="options">
+        <div class="config-head">
+          <h2 id="config-title">解析设置</h2>
+          <button type="button" aria-label="关闭设置" id="dismiss">×</button>
+        </div>
+        <div class="config-body">
+          <h3>PDF 与图片</h3>
+          <label
+            >表格识别<input type="checkbox" role="switch" id="tables" checked
+          /></label>
+          <label
+            >公式识别<input type="checkbox" role="switch" id="formulas" checked
+          /></label>
+          <label
+            >印章识别<input type="checkbox" role="switch" id="seals" checked
+          /></label>
+          <label
+            >WebGPU 版面加速<input
+              type="checkbox"
+              role="switch"
+              id="accelerate"
+          /></label>
+          <p>
+            默认使用 CPU。开启后，尝试用 GPU 分析版面，失败时回退到 CPU。部分设备上可能更慢，识别结果也可能略有差异。
+          </p>
+          <h3>PDF 页码</h3>
+          <input
+            id="range"
+            aria-label="PDF 页码"
+            placeholder="全部"
+            autocomplete="off"
+          />
+          <p>留空解析全部页，也可输入单页或连续范围，如 2 或 2-5。</p>
+        </div>
+        <div class="config-actions">
+          <button type="reset">恢复默认</button><button id="apply">应用</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/bench-nav.js"></script>
+    <script src="assets/documents.js"></script>
+    <script src="assets/purify.min.js"></script>
+    <script src="assets/katex.min.js"></script>
+    <script src="assets/markdown-it.min.js"></script>
+    <script src="assets/visual.js"></script>
+    <script src="assets/inference.js"></script>
+    <script src="assets/recognition.js"></script>
+    <script src="assets/fflate.js"></script>
+    <script src="assets/document.js"></script>
+    <script src="assets/workbench.js"></script>
+  </body>
+</html>

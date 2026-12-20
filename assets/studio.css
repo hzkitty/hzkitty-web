@@ -1,0 +1,361 @@
+body {
+  --ink: #17233d;
+  --accent: #305fee;
+  --line: #dce4f5;
+  --muted: #637293;
+  --bg: #fff;
+  background:
+    radial-gradient(ellipse 45% 450px at 11% 330px, #d4e6ff99, transparent),
+    radial-gradient(ellipse 50% 440px at 91% 380px, #e1dcffa8, transparent),
+    linear-gradient(white, #eff5ff 430px, white 980px) no-repeat;
+}
+.brand svg {
+  color: var(--accent);
+}
+.github {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 8px 15px;
+  background: white;
+}
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 72px 0 86px;
+  isolation: isolate;
+}
+.decals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+}
+.float {
+  filter: drop-shadow(0 17px 13px #365ed536);
+}
+.flag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  background: #ffffffa8;
+  border: 1px solid #d6e5ff;
+  border-radius: 30px;
+  padding: 6px 13px;
+}
+.flag i {
+  background: #568cff;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 4px #e3efff;
+}
+.hero h1 {
+  font-size: clamp(49px, 5.05vw, 73px);
+  line-height: 1.35;
+  margin: 22px 0 24px;
+  letter-spacing: -0.063em;
+  white-space: nowrap;
+}
+.hero h1 span {
+  position: relative;
+  color: var(--accent);
+  font-size: 1.13em;
+}
+.hero h1 svg {
+  position: absolute;
+  width: 100%;
+  bottom: -8px;
+  left: 0;
+}
+.hero p {
+  color: #536383;
+  font-size: clamp(15px, 1.36vw, 20px);
+}
+.actions {
+  justify-content: center;
+  gap: 14px;
+}
+.actions .btn {
+  background: var(--accent);
+  color: white;
+  border-radius: 28px;
+  box-shadow: 0 7px 18px #315fed30;
+  padding-inline: 26px;
+}
+.actions .light {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 8px #18274806;
+}
+.actions .btn:hover {
+  background: #183fbd;
+  color: white;
+}
+#projects {
+  max-width: 1040px;
+  background: white;
+  padding: 23px 26px 26px;
+  border-radius: 25px;
+  box-shadow:
+    0 0 0 8px #ffffff66,
+    0 22px 62px -15px #43579c35,
+    0 0 0 1px #891aff10;
+}
+.projecthead,
+.tools,
+.result .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.projecthead {
+  margin-bottom: 20px;
+}
+.projecthead .row {
+  gap: 12px;
+}
+.logo {
+  background: linear-gradient(145deg, #6aaaff, #305cef);
+  color: white;
+  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.logo svg {
+  width: 25px;
+}
+.projecthead h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+.projecthead small {
+  background: #ebf3ff;
+  color: #3364d7;
+  padding: 3px 9px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.projecthead button {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 14px;
+}
+.workspace {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.tools {
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #fafbff;
+  font-size: 13px;
+  color: var(--muted);
+}
+.switch {
+  display: flex;
+  gap: 4px;
+}
+.switch button {
+  padding: 5px 18px;
+  border-radius: 7px;
+}
+.switch button.chosen {
+  background: #e3ebff;
+  color: var(--accent);
+  font-weight: bold;
+}
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 335px;
+}
+.desk {
+  background: #f1f4fa radial-gradient(#d8dfed 0.8px, transparent 0.8px) 0 0/14px
+    14px;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid var(--line);
+  padding: 28px 12px;
+}
+.desk article {
+  background: white;
+  width: 87%;
+  box-shadow: 0 6px 25px #40507e14;
+  padding: 22px 24px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.desk article h3 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+.desk article p {
+  color: #5c6780;
+}
+.result {
+  padding: 21px 26px;
+  min-width: 0;
+}
+.result .row {
+  font-size: 14px;
+  color: var(--accent);
+}
+.result button {
+  color: var(--muted);
+}
+pre {
+  font:
+    14px/1.85 Consolas,
+    "Microsoft YaHei";
+  white-space: pre-wrap;
+  color: #354666;
+}
+pre span {
+  color: var(--accent);
+  font-weight: bold;
+}
+article svg {
+  width: 100%;
+  margin-top: 12px;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: #eef4ff;
+}
+article em {
+  display: block;
+  text-align: center;
+  font: italic 26px Georgia;
+  margin: 48px 0;
+}
+.notes {
+  max-width: 1040px;
+  padding-top: 54px;
+}
+body {
+  overflow-x: clip;
+}
+@media (max-width: 900px) {
+  .hero {
+    padding: 60px 0;
+  }
+  .hero h1 {
+    font-size: 5.1vw;
+  }
+  .decals {
+    width: 108%;
+    left: -4%;
+  }
+  .desk article {
+    width: 97%;
+    padding: 15px;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  .hero {
+    padding: clamp(96px, 24vw, 132px) 0 52px;
+  }
+  .hero h1 {
+    font-size: 8.1vw;
+  }
+  .hero p {
+    font-size: 15px;
+    max-width: 270px;
+    margin: auto;
+  }
+  .decals {
+    top: 5px;
+    width: 100%;
+    height: auto;
+    max-height: 140px;
+    left: 0;
+  }
+  .decals g:nth-of-type(3) {
+    translate: 26px -67px;
+  }
+  .github {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  .github svg:last-child {
+    display: none;
+  }
+  .actions .btn {
+    padding: 11px 17px;
+    font-size: 14px;
+  }
+  #projects {
+    padding: 15px;
+    border-radius: 19px;
+  }
+  .projecthead {
+    margin-bottom: 13px;
+  }
+  .projecthead h2 {
+    font-size: 20px;
+  }
+  .logo {
+    width: 31px;
+    height: 31px;
+  }
+  .logo svg {
+    width: 18px;
+  }
+  .projecthead small {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  .projecthead .row {
+    gap: 6px;
+  }
+  .projecthead button {
+    font-size: 12px;
+  }
+  .tools {
+    padding: 8px;
+  }
+  .switch button {
+    padding: 5px 10px;
+  }
+  .file {
+    font-size: 11px;
+  }
+  .cols {
+    display: block;
+  }
+  .desk {
+    border: none;
+    padding: 15px 12px;
+  }
+  .desk article h3 {
+    font-size: 17px;
+  }
+  .result {
+    padding: 15px;
+  }
+  .notes {
+    padding-top: 20px;
+  }
+}

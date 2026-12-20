@@ -1,0 +1,34 @@
+{
+  "name": "hzkitty-web",
+  "private": true,
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.10",
+    "@file-viewer/renderer-presentation": "3.4.2",
+    "@file-viewer/renderer-spreadsheet": "3.4.2",
+    "@file-viewer/renderer-word": "3.4.2",
+    "@file-viewer/web": "3.4.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.2",
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "katex": "0.19.1",
+    "markdown-it": "15.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "stage": "node scripts/stage.mjs",
+    "dev": "npm run stage && astro dev --host 127.0.0.1 --port 4321",
+    "build": "npm run stage && astro build && node scripts/check-assets.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "check": "astro check",
+    "verify": "node scripts/verify.mjs"
+  },
+  "type": "module"
+}

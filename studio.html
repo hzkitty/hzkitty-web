@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HZKitty · 开源工作室</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/studio.css" />
+  </head>
+  <body id="top" class="studio">
+    <header></header>
+    <main>
+      <section class="hero wrap">
+        <svg class="decals" viewBox="0 0 1100 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="file" x2=".5" y2="1">
+              <stop stop-color="#fff" />
+              <stop offset="1" stop-color="#dae7ff" />
+            </linearGradient>
+            <linearGradient id="blue" x2=".25" y2="1">
+              <stop stop-color="#a7d5ff" />
+              <stop offset=".45" stop-color="#659bff" />
+              <stop offset="1" stop-color="#3d5ff2" />
+            </linearGradient>
+            <linearGradient id="gold" x2=".7" y2="1">
+              <stop stop-color="#fff8ae" />
+              <stop offset=".65" stop-color="#ffd049" />
+              <stop offset="1" stop-color="#ffa921" />
+            </linearGradient>
+            <path
+              id="spark"
+              d="M0 -24 Q3 -4 20 0Q3 4 0 24 Q-3 4 -20 0 Q-3 -4 0 -24"
+              fill="url(#gold)"
+              stroke="#ffcc47"
+            />
+          </defs>
+          <g
+            stroke="#97b8fb"
+            fill="none"
+            stroke-dasharray="5 7"
+            stroke-width="2"
+          >
+            <path
+              d="M-50 292 Q201 312 187 218C170 125 75 258 217 246 Q254 241 297 202"
+            />
+            <path d="M830 121C924 10 995 113 964 127C907 150 960 8 1160 64" />
+          </g>
+          <g transform="translate(29 89) rotate(-15 70 60)" class="float">
+            <path
+              fill="#3e64eb"
+              d="M0 23Q0 10 13 10H53L71 27H131Q142 27 142 41V114Q142 125 130 125H13Q0 125 0 112Z"
+            />
+            <rect
+              x="19"
+              y="15"
+              width="106"
+              height="99"
+              rx="9"
+              fill="#b5d5ff"
+              transform="rotate(7 70 60)"
+            />
+            <rect
+              x="26"
+              y="-2"
+              width="93"
+              height="106"
+              rx="8"
+              fill="url(#file)"
+              transform="rotate(-6 70 60)"
+            />
+            <path
+              d="M40 19L96 13M41 30L82 26"
+              stroke="#a0c2fa"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M-6 53Q-8 43 6 43H135Q148 43 146 56L139 114Q138 126 125 126H12Q1 126 1 115Z"
+              fill="url(#blue)"
+              stroke="#8abefa"
+              stroke-width="2"
+            />
+            <path
+              fill="#fff"
+              d="M53 71L64 77Q70 75 76 77L87 71V88C87 103 53 103 53 88Z"
+            />
+            <path
+              d="M64 86V89M76 86V89"
+              stroke="#5983fd"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </g>
+          <g transform="translate(957 150) rotate(14 58 60)" class="float">
+            <rect
+              x="-10"
+              y="10"
+              width="106"
+              height="129"
+              rx="14"
+              fill="url(#blue)"
+              transform="rotate(-12 43 74)"
+            />
+            <path
+              d="M14 0H73L108 35V118Q108 132 95 132H14Q0 132 0 118V14Q0 0 14 0"
+              fill="url(#file)"
+              stroke="#fff"
+              stroke-width="2"
+            />
+            <path d="M73 0V24Q73 35 84 35H108Z" fill="#96baff" />
+            <path
+              d="M19 26H48"
+              stroke="#4c75ff"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M19 48H85M19 60H72M19 72H80"
+              stroke="#bdd4ff"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <rect
+              x="48"
+              y="83"
+              width="81"
+              height="40"
+              rx="11"
+              fill="url(#blue)"
+            />
+            <text
+              x="88"
+              y="110"
+              fill="white"
+              font-size="21"
+              font-weight="bold"
+              text-anchor="middle"
+            >
+              M↓
+            </text>
+          </g>
+          <use href="#spark" x="250" y="76" />
+          <use href="#spark" transform="translate(865 232) scale(.85)" />
+          <use href="#spark" transform="translate(835 251) scale(.4)" />
+          <circle cx="119" cy="300" r="8" fill="url(#blue)" />
+          <circle cx="1040" cy="89" r="6" fill="url(#blue)" />
+        </svg>
+        <div class="flag"><i></i> OPEN SOURCE DEVELOPER</div>
+        <h1>
+          你好，我是
+          <span
+            >HZKitty<svg viewBox="0 0 300 20" aria-hidden="true">
+              <path d="M4 17Q135 -6 295 12Q144 6 4 19" fill="#608cff" /></svg
+          ></span>
+        </h1>
+        <p>我构建开源文档工具，分享 AI 与浏览器技术的实践。</p>
+        <div class="actions">
+          <a href="#projects" class="btn"
+            >体验 RapidDoc <span data-icon="arrow"></span></a
+          ><a href="#notes" class="btn light">阅读笔记</a>
+        </div>
+      </section>
+      <section id="projects" class="wrap">
+        <div class="projecthead">
+          <div class="row">
+            <span class="logo" data-icon="doc"></span>
+            <h2>RapidDoc</h2>
+            <small>示例演示</small>
+          </div>
+          <button data-open="project">
+            项目介绍 <span data-icon="up"></span>
+          </button>
+        </div>
+        <div class="workspace">
+          <div class="tools">
+            <div class="switch">
+              <button class="chosen" data-sample="0">报告</button
+              ><button data-sample="1">表格</button
+              ><button data-sample="2">公式</button>
+            </div>
+            <span class="file"></span>
+          </div>
+          <div class="cols">
+            <div class="desk"><article></article></div>
+            <div class="result">
+              <div class="row">
+                <b>Markdown</b
+                ><button
+                  title="复制结果"
+                  aria-label="复制结果"
+                  data-icon="copy"
+                ></button>
+              </div>
+              <pre></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="notes" class="wrap notes"></section>
+    </main>
+    <footer class="wrap"></footer>
+    <dialog></dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/studio.js"></script>
+  </body>
+</html>

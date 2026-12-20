@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HZKitty · 山间来信</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/minimal.css" />
+  </head>
+  <body id="top" class="minimal">
+    <header></header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <small class="mono"><i></i> DEVELOPER &amp; CREATOR</small>
+            <h1>Hi, I’m<br />HZKitty<em>.</em></h1>
+            <p>
+              专注文档智能与开源开发。<br />在这里分享我的项目、工具与技术笔记。
+            </p>
+            <div class="actions">
+              <a class="btn" href="#projects"
+                >探索项目 <span data-icon="down"></span></a
+              ><button data-open="about">
+                关于我 <span data-icon="up"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <canvas
+          width="1800"
+          height="1100"
+          aria-label="一只黑猫坐在崖边，遥望红日与群山"
+        ></canvas>
+      </section>
+      <section id="projects" class="wrap">
+        <div class="sectionhead">
+          <h2>精选项目</h2>
+          <small>01 / SELECTED WORK</small>
+        </div>
+        <button class="project" data-open="project">
+          <span class="logo" data-icon="doc"></span
+          ><span class="name"
+            ><strong>RapidDoc</strong
+            ><span>轻量、高效的开源文档解析框架</span></span
+          ><span class="tags"
+            ><span>Rust</span><span>Python</span><span>WASM</span></span
+          ><span class="round" data-icon="up"></span>
+        </button>
+      </section>
+      <section id="notes" class="wrap notes"></section>
+    </main>
+    <footer class="wrap"></footer>
+    <dialog></dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/minimal.js"></script>
+  </body>
+</html>

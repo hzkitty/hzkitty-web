@@ -1,0 +1,291 @@
+[
+  {
+    "id": "ridge",
+    "label": "科普图文",
+    "file": "山谷里的逆温层.pdf",
+    "page": 1,
+    "type": "PDF",
+    "records": [
+      {
+        "type": "text",
+        "text": "山谷里的逆温层",
+        "text_level": 1,
+        "bbox": [
+          89,
+          95,
+          502,
+          146
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "image",
+        "img_path": "/examples/ridge-art.png",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+          85,
+          179,
+          910,
+          439
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "清晨，山腰为什么比谷底暖？",
+        "text_level": 1,
+        "bbox": [
+          83,
+          472,
+          486,
+          505
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "晴朗、风小的夜里，地面不断向外辐射热量。贴近地面的空气随之冷却，沿山坡向下流动，在谷底汇成一层冷空气。此时沿着山路往上走，气温反而可能升高。",
+        "bbox": [
+          82,
+          525,
+          891,
+          633
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "雾的上缘是一条线索",
+        "text_level": 1,
+        "bbox": [
+          84,
+          668,
+          377,
+          700
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "当谷底的空气冷却到露点，水汽凝结成雾滴。日出后，山坡先被阳光照亮，谷底却还笼罩在雾中。随着地面逐渐升温，空气上下混合，雾层也慢慢消散。",
+        "bbox": [
+          82,
+          721,
+          891,
+          827
+        ],
+        "page_idx": 0
+      }
+    ],
+    "markdown": "# 山谷里的逆温层\n\n![](/examples/ridge-art.png)\n\n# 清晨，山腰为什么比谷底暖？\n\n晴朗、风小的夜里，地面不断向外辐射热量。贴近地面的空气随之冷却，沿山坡向下流动，在谷底汇成一层冷空气。此时沿着山路往上走，气温反而可能升高。\n\n# 雾的上缘是一条线索\n\n当谷底的空气冷却到露点，水汽凝结成雾滴。日出后，山坡先被阳光照亮，谷底却还笼罩在雾中。随着地面逐渐升温，空气上下混合，雾层也慢慢消散。"
+  },
+  {
+    "id": "scores",
+    "label": "评测表格",
+    "file": "文档解析评测简报.pdf",
+    "page": 1,
+    "type": "PDF",
+    "records": [
+      {
+        "type": "text",
+        "text": "文档解析评测简报",
+        "text_level": 1,
+        "bbox": [
+          86,
+          95,
+          560,
+          147
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "在 OmniDocBench v1.6 的 1,651 页文档上，RapidDoc 综合得分为93.5089。下表列出综合得分最接近的几项公开结果，便于对照公式与表格两类任务。",
+        "bbox": [
+          82,
+          186,
+          910,
+          293
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "各项得分对照",
+        "bbox": [
+          84,
+          328,
+          281,
+          361
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "table",
+        "img_path": "images/14915c12ae381e11452d37732e708fdb4a88abfe1dd107dff9852a8346a5a7b4.png",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "<table><tbody><tr><td>模型</td><td>综合得分</td><td>公式 CDM</td><td>表格 TEDS</td></tr><tr><td>Qianfan-OCR</td><td>93.90</td><td>95.08</td><td>90.53</td></tr><tr><td>Youtu-Parsing</td><td>93.74</td><td>93.63</td><td>92.02</td></tr><tr><td>Ovis2.6-30B-A3B</td><td>93.70</td><td>95.17</td><td>89.44</td></tr><tr><td>RapidDoc</td><td>93.5089</td><td>95.0511</td><td>90.0474</td></tr><tr><td>Logics-Parsing-v2</td><td>93.33</td><td>95.65</td><td>88.42</td></tr><tr><td>ABot-OCR</td><td>93.30</td><td>94.86</td><td>88.69</td></tr><tr><td>FireRed-OCR</td><td>93.26</td><td>95.44</td><td>88.04</td></tr></tbody></table>",
+        "bbox": [
+          87,
+          386,
+          910,
+          773
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "如何阅读表格",
+        "text_level": 1,
+        "bbox": [
+          83,
+          804,
+          282,
+          837
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "三列分数均为越高越好。公式看重符号及其相对位置，表格同时考察单元格内容与结构。综合得分还考虑正文识别的表现。",
+        "bbox": [
+          84,
+          857,
+          893,
+          925
+        ],
+        "page_idx": 0
+      }
+    ],
+    "markdown": "# 文档解析评测简报\n\n在 OmniDocBench v1.6 的 1,651 页文档上，RapidDoc 综合得分为93.5089。下表列出综合得分最接近的几项公开结果，便于对照公式与表格两类任务。\n\n各项得分对照\n\n<table><tbody><tr><td>模型</td><td>综合得分</td><td>公式 CDM</td><td>表格 TEDS</td></tr><tr><td>Qianfan-OCR</td><td>93.90</td><td>95.08</td><td>90.53</td></tr><tr><td>Youtu-Parsing</td><td>93.74</td><td>93.63</td><td>92.02</td></tr><tr><td>Ovis2.6-30B-A3B</td><td>93.70</td><td>95.17</td><td>89.44</td></tr><tr><td>RapidDoc</td><td>93.5089</td><td>95.0511</td><td>90.0474</td></tr><tr><td>Logics-Parsing-v2</td><td>93.33</td><td>95.65</td><td>88.42</td></tr><tr><td>ABot-OCR</td><td>93.30</td><td>94.86</td><td>88.69</td></tr><tr><td>FireRed-OCR</td><td>93.26</td><td>95.44</td><td>88.04</td></tr></tbody></table>\n\n# 如何阅读表格\n\n三列分数均为越高越好。公式看重符号及其相对位置，表格同时考察单元格内容与结构。综合得分还考虑正文识别的表现。"
+  },
+  {
+    "id": "math",
+    "label": "数学讲义",
+    "file": "一条直线如何拟合数据.pdf",
+    "page": 1,
+    "type": "PDF",
+    "records": [
+      {
+        "type": "text",
+        "text": "一条直线如何拟合数据",
+        "text_level": 1,
+        "bbox": [
+          88,
+          95,
+          677,
+          147
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "把观测点画在坐标纸上，往往能看出大致的变化趋势。要用一条直线描述这组数据，先要确定怎样衡量每个点偏离直线的程度。",
+        "bbox": [
+          84,
+          186,
+          893,
+          254
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "从预测值到残差",
+        "text_level": 1,
+        "bbox": [
+          84,
+          289,
+          313,
+          321
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "设直线的斜率为 a，截距为 b。对于横坐标 x，直线给出的预测值为",
+        "bbox": [
+          84,
+          343,
+          831,
+          372
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "equation",
+        "img_path": "images/94537d06faffb5c4902a513dada146b32d379020e3ae8bb35b095f2ba0b90593.png",
+        "text": "$$\nf ( x ) = a x + b\n$$",
+        "text_format": "latex",
+        "bbox": [
+          401,
+          403,
+          589,
+          435
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "观测值与预测值之差称为残差。残差可以为正，也可以为负，直接相加时两者会互相抵消。",
+        "bbox": [
+          83,
+          466,
+          892,
+          534
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "最小二乘法",
+        "text_level": 1,
+        "bbox": [
+          83,
+          570,
+          252,
+          602
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "把每个残差平方后再相加，就得到一个非负的量。对于三个观测点，残差平方和可以写成",
+        "bbox": [
+          83,
+          623,
+          892,
+          691
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "equation",
+        "img_path": "images/840900e8ada426207814225f5425c0296ffe24a76b0fd4dd8db00eddf0b19938.png",
+        "text": "$$\nS = (y_{1}-ax_{1}-b)^{2}+(y_{2}-ax_{2}-b)^{2}+(y_{3}-ax_{3}-b)^{2}\n$$",
+        "text_format": "latex",
+        "bbox": [
+          132,
+          721,
+          866,
+          757
+        ],
+        "page_idx": 0
+      },
+      {
+        "type": "text",
+        "text": "改变斜率和截距，使平方和达到最小值，就找到了最小二乘意义下的拟合直线。",
+        "bbox": [
+          84,
+          790,
+          891,
+          858
+        ],
+        "page_idx": 0
+      }
+    ],
+    "markdown": "# 一条直线如何拟合数据\n\n把观测点画在坐标纸上，往往能看出大致的变化趋势。要用一条直线描述这组数据，先要确定怎样衡量每个点偏离直线的程度。\n\n# 从预测值到残差\n\n设直线的斜率为 a，截距为 b。对于横坐标 x，直线给出的预测值为\n\n$$\nf ( x ) = a x + b\n$$\n\n观测值与预测值之差称为残差。残差可以为正，也可以为负，直接相加时两者会互相抵消。\n\n# 最小二乘法\n\n把每个残差平方后再相加，就得到一个非负的量。对于三个观测点，残差平方和可以写成\n\n$$\nS = (y_{1}-ax_{1}-b)^{2}+(y_{2}-ax_{2}-b)^{2}+(y_{3}-ax_{3}-b)^{2}\n$$\n\n改变斜率和截距，使平方和达到最小值，就找到了最小二乘意义下的拟合直线。"
+  }
+]

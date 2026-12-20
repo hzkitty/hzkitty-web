@@ -1,0 +1,34 @@
+---
+import Header from "../components/Header.astro";
+import "../styles/utilities.css";
+interface Props {
+  title: string;
+  page?: "project" | "workbench" | "models";
+  styles: string[];
+
+}
+const {title, page, styles} = Astro.props;
+// Keep the layout available even when a separate CSS request fails.
+const sheets = import.meta.glob<string>("../../assets/*.css", { eager: true, query: "?raw", import: "default" });
+const pageCss = styles.map(name => {
+  const css = sheets[`../../assets/${name}.css`];
+  if (!css) throw new Error("Missing stylesheet " + name);
+  return css;
+}).join("\n");
+const bench = page === "models" || page === "workbench";
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <style is:inline set:html={pageCss}></style>
+  </head>
+  <body id={bench ? undefined : "top"} class={bench ? undefined : page ? "studio" : "studio pixel"} data-page={page} data-site="astro">
+    <Header home={!page} />
+    <slot />
+    {bench && ["purify.min", "katex.min", ...(page === "workbench" ? ["markdown-it.min","fflate"] : [])].map(name => <script is:inline src={`/assets/${name}.js`}></script>)}
+    <script>import "../client/common";</script>
+  </body>
+</html>

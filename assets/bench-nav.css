@@ -1,0 +1,147 @@
+header .wrap {
+  width: 100%;
+  padding: 0 28px;
+  height: 68px;
+  justify-content: space-between;
+  gap: 15px;
+}
+header .brand {
+  font-size: 22px;
+  gap: 9px;
+}
+header .brand svg {
+  width: 33px;
+  color: var(--accent);
+}
+header .github {
+  display: inline-flex;
+  border-radius: 24px;
+  padding: 6px 14px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+}
+header nav a.here {
+  position: relative;
+}
+header nav a.here:after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.bench-nav,
+.bench-tabs,
+.bench-tools,
+.bench-title,
+.bench-tabs a {
+  display: flex;
+  align-items: center;
+}
+.bench-nav {
+  padding: 0 28px;
+  background: linear-gradient(100deg, #f3f7ff, #f5f6ff);
+  height: 57px;
+  flex: none;
+  gap: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.bench-title {
+  font-size: 14px;
+  font-weight: bold;
+  gap: 12px;
+}
+.bench-title span {
+  font-weight: 400;
+  color: #abb9d4;
+}
+.bench-tabs {
+  gap: 3px;
+  background: #e7edfa;
+  padding: 3px;
+  border-radius: 10px;
+}
+.bench-tabs a {
+  font-size: 14px;
+  padding: 4px 17px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #56688b;
+}
+.bench-tabs a[aria-current] {
+  background: white;
+  color: var(--accent);
+  box-shadow: 0 1px 4px #3d62a423;
+}
+.bench-tools {
+  margin-left: auto;
+  gap: 17px;
+}
+.bench-tools .privacy {
+  font-size: 13px;
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+@media (max-width: 800px) {
+  header .wrap,
+  .bench-nav {
+    padding: 0 17px;
+  }
+  .bench-title {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  header .wrap {
+    height: 58px;
+  }
+  header .brand {
+    font-size: 19px;
+    gap: 7px;
+  }
+  header .brand svg {
+    width: 29px;
+  }
+  header .github {
+    padding: 4px 9px;
+    font-size: 13px;
+  }
+  header .github svg:last-child {
+    display: none;
+  }
+  header nav a.here:after {
+    display: none;
+  }
+  .bench-nav {
+    height: 50px;
+    gap: 6px;
+  }
+  .bench-tabs a {
+    font-size: 13px;
+    padding: 4px 12px;
+  }
+  .bench-tools .privacy {
+    display: none;
+  }
+  .bench-tools #help {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .bench-tools #help svg {
+    width: 16px;
+  }
+}
+@media (max-width: 375px) {
+  header .wrap,
+  .bench-nav {
+    padding: 0 12px;
+  }
+  header .github {
+    border: 0;
+    padding: 3px;
+  }
+}

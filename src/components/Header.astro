@@ -1,0 +1,17 @@
+---
+interface Props { home: boolean }
+const {home} = Astro.props;
+---
+<header>
+  <div class="wrap">
+    <a class="brand" href={home ? "#top" : "/"}><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M3 5Q3 2 6 4L14 10Q20 8 26 10L34 4Q37 2 37 6L38 22C39 41 1 41 2 22Z"/><g fill="var(--bg)"><ellipse cx="13" cy="21" rx="2" ry="3.7"/><ellipse cx="27" cy="21" rx="2" ry="3.7"/></g></svg>HZKitty</a>
+    <nav>
+      <a class={home ? "here" : undefined} href={home ? "#top" : "/"}>首页</a>
+      <a href="/rapiddoc/" class={!home ? "here" : undefined}>RapidDoc</a>
+    </nav>
+    <div class="links">
+      <a class="github" href="https://github.com/RapidAI/RapidDoc" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.09 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.61.23 2.8.11 3.09.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg> GitHub <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6H18V17"/></svg></a>
+      <button class="menu" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
+    </div>
+  </div>
+</header>

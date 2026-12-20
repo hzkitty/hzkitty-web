@@ -1,0 +1,122 @@
+.sheet {
+  color: #233451;
+  background: white;
+  padding: 3em 3.2em;
+  line-height: 1.75;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  min-height: 49em;
+  overflow-wrap: anywhere;
+  border-radius: 3px;
+  box-shadow:
+    0 5px 22px #29447716,
+    0 1px 4px #35589d14;
+}
+.sheet .mast {
+  color: #3465e3;
+  font:
+    bold 0.8em/1.2 Consolas,
+    monospace;
+  letter-spacing: 0.13em;
+  border-bottom: 1px solid #becff4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.95em;
+  margin-bottom: 1.7em;
+}
+.mast i {
+  display: block;
+  width: 2em;
+  height: 0.75em;
+  transform: skew(-25deg);
+  background: linear-gradient(90deg, #3169fc 40%, white 40% 55%, #99bbff 55%);
+}
+.sheet h2 {
+  font-size: 2.05em;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  color: #172947;
+}
+.sheet small {
+  color: #7886a0;
+  font-size: 0.92em;
+  display: block;
+  margin: 0.5em 0 1.8em;
+}
+.sheet h3 {
+  font-size: 1.28em;
+  margin: 1.1em 0 0.4em;
+  color: #1d385d;
+}
+.sheet p {
+  font-size: 1em;
+  white-space: pre-wrap;
+}
+.sheet figure {
+  margin: 1.35em 0;
+  background: #f5f8ff;
+  border: 1px solid #edf2fd;
+  border-radius: 0.5em;
+  padding: 1em;
+}
+.sheet figcaption {
+  font-size: 0.93em;
+  font-weight: bold;
+  margin-bottom: 0.4em;
+}
+.sheet figure svg {
+  width: 100%;
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  text-anchor: middle;
+}
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+}
+.sheet td {
+  padding: 0.75em 0.35em;
+  font-size: 0.98em;
+  border: 1px solid #dee9ff;
+}
+.sheet tr:first-child {
+  background: #198364;
+  color: white;
+  font-weight: bold;
+}
+.sheet tr:last-child {
+  background: #edf9f5;
+}
+.sheet ul {
+  padding-left: 1.5em;
+  margin: 0.6em 0;
+}
+.sheet li::marker {
+  color: #3c6df7;
+}
+.sheet.image {
+  text-align: center;
+  min-height: 0;
+}
+.sheet.image p {
+  margin: 1em 0;
+}
+.sheet.image h3 {
+  border-block: 1px dashed #98a4bc;
+  padding: 0.8em 0;
+}
+.sheet.table .mast {
+  color: #198364;
+}
+.sheet.meeting h3 {
+  color: #3861cd;
+}
+.sheet.image .mast {
+  color: #8053bf;
+}
+.sheet.image .mast,
+.sheet.table .mast {
+  border-color: currentColor;
+}

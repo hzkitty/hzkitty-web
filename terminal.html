@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HZKitty · 夜间终端</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/terminal.css" />
+  </head>
+  <body id="top" class="terminal">
+    <header></header>
+    <main>
+      <section class="wrap shell">
+        <div class="text">
+          <small><i></i> SYSTEM ONLINE</small>
+          <h1><span>~/</span>hzkitty<b>_</b></h1>
+          <h2>写代码，也写下探索的过程。</h2>
+          <p>
+            开源开发者，专注文档解析、OCR 与 WebAssembly。<br />这里是我的项目仓库和技术实验记录。
+          </p>
+          <div class="command">
+            <label for="cmd">❯</label
+            ><input
+              id="cmd"
+              aria-label="输入终端命令"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="输入 help 查看命令"
+            /><button id="enter" aria-label="执行命令">↵</button>
+          </div>
+          <div class="shortcuts">
+            <button data-cmd="projects">./projects</button
+            ><button data-cmd="notes">./notes</button
+            ><button data-cmd="about">whoami</button>
+          </div>
+          <output aria-live="polite"></output>
+        </div>
+        <div class="art">
+          <canvas
+            width="160"
+            height="130"
+            aria-label="戴耳机的像素猫在笔记本电脑前编程"
+          ></canvas
+          ><span class="plus p1">+</span><span class="plus p2">+</span
+          ><span class="plus p3">+</span><span class="plus p4">+</span>
+        </div>
+      </section>
+      <section id="projects" class="wrap">
+        <div class="sectionhead">
+          <h2><span>~/</span>projects</h2>
+          <small>01 &nbsp; 开源项目</small>
+        </div>
+        <article>
+          <div class="desc">
+            <small>01 &nbsp;/&nbsp; DOCUMENT INTELLIGENCE</small>
+            <h3>RapidDoc</h3>
+            <p>在浏览器里，把文档转换为 Markdown。</p>
+            <div class="tags">
+              <span>Rust</span><span>Python</span><span>WebAssembly</span>
+            </div>
+            <button data-open="project">
+              查看项目 <span data-icon="up"></span>
+            </button>
+          </div>
+          <div class="editor">
+            <div class="bar">
+              <i></i><i></i><i></i><span>quickstart.py</span
+              ><button
+                data-icon="copy"
+                title="复制代码"
+                aria-label="复制代码"
+              ></button>
+            </div>
+            <pre><code><b>from</b> rapid_doc <b>import</b> RapidDoc
+
+engine = <em>RapidDoc</em>()
+result = engine(<q>"example.pdf"</q>)</code></pre>
+          </div>
+        </article>
+      </section>
+      <section id="notes" class="wrap notes"></section>
+    </main>
+    <footer class="wrap"></footer>
+    <dialog></dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/mascot.js"></script><script src="assets/terminal.js"></script>
+  </body>
+</html>

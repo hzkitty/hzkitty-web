@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HZKitty · 首页设计对比</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      iframe {
+        display: block;
+        border: none;
+        width: 100%;
+        height: 100dvh;
+      }
+      nav {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        padding: 5px;
+        background: #171922f5;
+        border: 1px solid #ffffff30;
+        box-shadow: 0 6px 28px #0003;
+        border-radius: 30px;
+        gap: 3px;
+      }
+      a {
+        white-space: nowrap;
+        text-decoration: none;
+        color: #ddd;
+        font:
+          600 13px/34px Arial,
+          "Microsoft Yahei";
+        padding: 0 14px;
+        border-radius: 40px;
+      }
+      a.active {
+        background: white;
+        color: #141725;
+      }
+      a:hover {
+        background: #7b829955;
+      }
+      a:last-child {
+        font-size: 18px;
+        padding: 0 11px;
+      }
+      @media (max-width: 520px) {
+        a {
+          padding: 0 6px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <iframe title="首页预览"></iframe>
+    <nav>
+      <a href="#a">A 极简</a><a href="#b">B 极客</a><a href="#c">C 产品</a
+      ><a href="#d">D 像素</a
+      ><a target="_blank" title="单独打开当前设计" aria-label="单独打开当前设计"
+        >↗</a
+      >
+    </nav>
+    <script>
+      function show() {
+        const i = ["#a", "#b", "#c", "#d"].indexOf(location.hash);
+        const page =
+          ["minimal", "terminal", "studio", "pixel"][Math.max(i, 0)] + ".html";
+        document.querySelector("iframe").src = page;
+        document.querySelector("nav a:last-child").href = page;
+        document
+          .querySelectorAll("a")
+          .forEach((a, j) =>
+            a.classList.toggle("active", j === Math.max(i, 0)),
+          );
+      }
+      onhashchange = show;
+      show();
+    </script>
+  </body>
+</html>

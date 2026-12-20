@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HZKitty · 像素工作室</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/studio.css" />
+    <link rel="stylesheet" href="assets/pixel.css" />
+  </head>
+  <body id="top" class="studio pixel">
+    <header></header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="flag"><i></i> OPEN SOURCE DEVELOPER</div>
+          <h1>
+            你好，我是
+            <span
+              >HZKitty<svg viewBox="0 0 300 20" aria-hidden="true">
+                <path d="M4 17Q135 -6 295 12Q144 6 4 19" fill="#608cff" /></svg
+            ></span>
+          </h1>
+          <p>
+            我在做开源文档工具，也在这里记录<br />关于 AI、Rust
+            和浏览器技术的实践。
+          </p>
+          <div class="actions">
+            <a href="#projects" class="btn"
+              >查看项目演示 <span data-icon="arrow"></span></a
+            ><a href="#notes" class="btn light">技术笔记</a>
+          </div>
+        </div>
+        <button type="button" class="mascot" aria-label="和像素猫打个招呼">
+          <canvas width="160" height="130" aria-hidden="true"></canvas>
+          <span class="bubble" role="status"></span>
+        </button>
+      </section>
+      <section id="projects" class="wrap">
+        <div class="projecthead">
+          <div class="row">
+            <span class="logo" data-icon="doc"></span>
+            <h2><a href="rapiddoc.html">RapidDoc</a></h2>
+            <small>交互示例</small>
+          </div>
+          <a class="project-link" href="rapiddoc.html">
+            项目介绍 <span data-icon="up"></span
+          ></a>
+        </div>
+        <p class="lead">
+          从文档到 Markdown，切换样例查看解析效果。<a
+            class="project-link"
+            href="playground.html"
+            >在线体验 →</a
+          >
+        </p>
+        <div class="workspace">
+          <div class="tools">
+            <div class="switch" role="group" aria-label="选择示例">
+              <button class="chosen" data-sample="0">报告</button
+              ><button data-sample="1">表格</button
+              ><button data-sample="2">公式</button>
+            </div>
+            <span class="file" aria-live="polite"></span>
+          </div>
+          <div class="cols">
+            <span class="flow" data-icon="arrow"></span>
+            <div class="desk"><article></article></div>
+            <div class="result">
+              <div class="row">
+                <b>Markdown</b
+                ><button
+                  title="复制结果"
+                  aria-label="复制结果"
+                  data-icon="copy"
+                ></button>
+              </div>
+              <pre></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="notes" class="wrap notes"></section>
+    </main>
+    <footer class="wrap"></footer>
+    <dialog></dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/mascot.js"></script>
+    <script src="assets/studio.js"></script>
+  </body>
+</html>

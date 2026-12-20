@@ -1,0 +1,24 @@
+---
+import Demo from "../components/Demo.astro";
+import Site from "../layouts/Site.astro";
+---
+<Site title="HZKitty · RapidDoc 开源文档解析" styles={["base","folio"]}>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <p class="byline">你好，我是 HZKitty</p>
+        <h1>Rapid<span>Doc</span></h1>
+        <h2>把文档转成 Markdown</h2>
+        <p>这是我在做的开源项目。它可以从 PDF、图片和 Office 文件中提取正文、表格与公式，按阅读顺序排好。</p>
+        <div class="actions"><a class="btn" href="/playground/">在线解析 →</a><a href="/rapiddoc/">项目介绍与安装 ↗</a></div>
+      </div>
+      <button type="button" class="mascot" aria-label="和像素猫打个招呼">
+          <canvas width="160" height="130" aria-hidden="true"></canvas>
+          <span class="bubble" role="status"></span>
+        </button>
+    </section>
+    <Demo />
+  </main>
+  <footer class="wrap"><span>© HZKitty</span><a href="#top">返回顶部 ↑</a></footer>
+  <script>import "../client/mascot";</script>
+</Site>

@@ -1,0 +1,9 @@
+---
+import katex from "katex";
+import ProjectDemo from "./ProjectDemo";
+import {examples} from "../client/documents";
+const math = Object.fromEntries(examples.flatMap(doc => doc.markdown.split("\n\n")
+ .filter(block => block.startsWith("$$"))
+ .map(block => [block, katex.renderToString(block.slice(2,-2),{output:"mathml",displayMode:true})])));
+---
+<ProjectDemo client:load math={math} />

@@ -1,0 +1,341 @@
+body {
+  --bg: #0c1016;
+  --ink: #edf1f7;
+  --accent: #bafa70;
+  --muted: #9ba7b8;
+  --line: #29313d;
+  font-family: Consolas, "Microsoft YaHei", monospace;
+  background:
+    radial-gradient(ellipse at 73% 330px, #22304577, transparent 570px),
+    var(--bg);
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header .wrap {
+  height: 78px;
+}
+.brand {
+  font-size: 26px;
+}
+.brand svg,
+.brand span,
+h1 span,
+h1 b,
+.sectionhead h2 span,
+.text small,
+.desc button {
+  color: var(--accent);
+}
+.brand span {
+  margin-left: -9px;
+}
+.github {
+  border: 1px solid #3a4352;
+  border-radius: 6px;
+  padding: 7px 14px;
+}
+.shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: 76px 0 58px;
+  isolation: isolate;
+}
+.shell:before {
+  content: "";
+  position: absolute;
+  inset: 0 -5%;
+  z-index: -1;
+  background-image:
+    linear-gradient(#92b4c712 1px, transparent 1px),
+    linear-gradient(90deg, #92b4c712 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(
+    ellipse 54% 70% at 72% 48%,
+    black 44%,
+    transparent 98%
+  );
+}
+.text small {
+  letter-spacing: 0.13em;
+  font-size: 13px;
+}
+.text small i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 13px #bafa708c;
+  border-radius: 100%;
+}
+h1 {
+  font-size: clamp(67px, 7vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+  margin: 25px 0 22px;
+}
+h1 b {
+  animation: blink 1.3s step-end infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.shell h2 {
+  font:
+    700 clamp(20px, 1.85vw, 28px) / 1.55 "Microsoft YaHei",
+    sans-serif;
+}
+.shell p,
+.desc p {
+  color: var(--muted);
+  margin: 13px 0 28px;
+  line-height: 1.9;
+  font:
+    16px/1.95 Arial,
+    "Microsoft YaHei",
+    sans-serif;
+}
+.command {
+  max-width: 420px;
+  padding: 10px 13px;
+  border: 1px solid #45515f;
+  background: #141a22;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 7px;
+}
+.command:focus-within {
+  border-color: var(--accent);
+}
+.command label {
+  font-size: 21px;
+  color: var(--accent);
+  line-height: 1;
+}
+.command input {
+  min-width: 0;
+  flex: 1;
+  background: none;
+  border: none;
+  color: white;
+  font:
+    15px Consolas,
+    "Microsoft YaHei";
+  outline: none;
+}
+.command input::placeholder {
+  color: #95a1b2;
+}
+.command button {
+  line-height: 23px;
+  border: 1px solid #445062;
+  padding-inline: 7px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.shortcuts {
+  display: flex;
+  gap: 25px;
+  margin-top: 13px;
+  color: var(--accent);
+  font-size: 15px;
+}
+.shortcuts button:hover,
+.desc button:hover {
+  text-decoration: underline;
+}
+output {
+  display: block;
+  font-size: 13px;
+  color: #baa3f7;
+  margin-top: 8px;
+}
+.art {
+  position: relative;
+  max-width: 530px;
+}
+.art canvas {
+  width: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+.plus {
+  position: absolute;
+  color: #738396;
+  font-size: 22px;
+  line-height: 1;
+}
+.p1,
+.p2 {
+  top: 0;
+}
+.p3,
+.p4 {
+  bottom: 0;
+}
+.p2,
+.p4 {
+  right: 0;
+}
+.sectionhead {
+  margin: 12px 0 22px;
+}
+.sectionhead h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  padding: 36px 40px;
+  border: 1px solid #374352;
+  background: #141a23;
+  border-radius: 12px;
+}
+.desc small {
+  color: #bca1fb;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+.desc h3 {
+  font-size: 38px;
+  margin-top: 7px;
+  line-height: 1.2;
+}
+.desc p {
+  margin: 6px 0 16px;
+}
+.desc button {
+  margin-top: 22px;
+  font: 600 14px "Microsoft YaHei";
+}
+.tags span {
+  border-color: #374352;
+}
+.editor {
+  background: #0b1017;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bar {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  padding: 10px 16px;
+  font-size: 13px;
+}
+.bar span {
+  flex: 1;
+  text-align: center;
+  margin-right: 36px;
+}
+.bar i {
+  width: 9px;
+  height: 9px;
+  background: #ff817a;
+  border-radius: 100%;
+}
+.bar i + i {
+  background: #f6c576;
+}
+.bar i + i + i {
+  background: #95dc82;
+}
+pre {
+  padding: 14px 24px;
+  line-height: 1.9;
+  overflow: auto;
+  font-size: 15px;
+}
+code b {
+  color: #c39aff;
+}
+code em {
+  color: #7fcfff;
+  font-style: normal;
+}
+q {
+  color: var(--accent);
+  quotes: none;
+}
+.notes {
+  margin-top: 40px;
+}
+dialog pre {
+  color: var(--accent);
+}
+@media (max-width: 950px) {
+  .shell p br {
+    display: none;
+  }
+  .text {
+    padding-right: 22px;
+  }
+  .shell {
+    padding-block: 58px;
+  }
+  .github svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  header .wrap {
+    height: 68px;
+  }
+  .shell {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0 22px;
+  }
+  .text {
+    padding: 0;
+    width: 100%;
+  }
+  .shell h1 {
+    font-size: clamp(49px, 14vw, 75px);
+    margin: 14px 0;
+  }
+  .shell p {
+    font-size: 14px;
+    margin: 10px 0 20px;
+  }
+  .art {
+    width: 89%;
+    max-width: 350px;
+    margin-top: 14px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .github {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  .sectionhead h2 {
+    font-size: 23px;
+  }
+  article {
+    display: block;
+    padding: 22px;
+  }
+  .editor {
+    margin-top: 24px;
+  }
+  pre {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+  .desc p {
+    font-size: 14px;
+  }
+}

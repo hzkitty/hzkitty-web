@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RapidDoc · HZKitty</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/studio.css" />
+    <link rel="stylesheet" href="assets/documents.css" />
+    <link rel="stylesheet" href="assets/project.css" />
+  </head>
+  <body id="top" data-page="project" class="studio">
+    <header></header>
+    <main class="wrap">
+      <section class="launch">
+        <div class="offer">
+          <div class="kicker">
+            <span></span> OPEN SOURCE &nbsp; / &nbsp; APACHE 2.0
+          </div>
+          <h1>Rapid<span>Doc</span></h1>
+          <h2>让文档变成可用的数据。</h2>
+          <p>
+            从 PDF、Office 和图片中提取文字、表格与结构，<br />输出 Markdown 和
+            JSON，供阅读、检索和 AI 使用。
+          </p>
+          <div class="actions">
+            <a class="btn" href="playground.html"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              >
+                <path d="M5 3L21 12 5 21Z" /></svg
+              >在线体验</a
+            ><a class="btn light" href="models.html">模型体验</a
+            ><a class="quick" href="#quickstart"
+              >快速接入 <span data-icon="down"></span
+            ></a>
+          </div>
+        </div>
+        <div class="scene">
+          <div class="pile">
+            <div class="sample"></div>
+            <i class="scan"></i>
+          </div>
+          <span class="format">PDF</span> <span class="spark">✦</span
+          ><span class="spark tiny">✦</span>
+          <span class="output">&lt;/&gt; <b>Markdown</b></span>
+          <button class="mascot" aria-label="和像素猫打招呼">
+            <canvas width="160" height="130"></canvas
+            ><span class="bubble" role="status"></span>
+          </button>
+        </div>
+      </section>
+      <section class="examples" id="examples">
+        <div class="heading">
+          <h2>解析效果</h2>
+          <div class="switch" aria-label="选择文档样例" role="group"></div>
+        </div>
+        <div class="compare">
+          <div class="panel">
+            <div class="bar">
+              <span class="row"
+                ><span data-icon="doc"></span><span id="name"></span></span
+              ><small>原文示例</small>
+            </div>
+            <div class="source"></div>
+          </div>
+          <div class="panel">
+            <div class="bar">
+              <div class="tabs">
+                <button data-view="md">Markdown</button
+                ><button data-view="json">JSON</button>
+              </div>
+              <button aria-label="复制内容" id="copy" data-icon="copy"></button>
+            </div>
+            <pre id="code"></pre>
+          </div>
+        </div>
+        <div class="more">
+          <span>以上为预置样例</span
+          ><a id="try" href="playground.html"
+            >在工作台中打开 <span data-icon="arrow"></span
+          ></a>
+        </div>
+      </section>
+      <section id="quickstart">
+        <div class="setup">
+          <small>QUICK START</small>
+          <h2>接入你的项目</h2>
+          <p>
+            选择开发语言，复制安装命令。<br />运行环境与模型配置详见对应文档。
+          </p>
+          <a
+            href="https://github.com/RapidAI/RapidDoc"
+            target="_blank"
+            rel="noopener"
+            >查看源码 <span data-icon="up"></span
+          ></a>
+        </div>
+        <div class="install">
+          <div class="bar">
+            <div class="tabs">
+              <button>Python</button><button>Node.js</button
+              ><button>Rust</button>
+            </div>
+            <button
+              id="copy-install"
+              aria-label="复制安装命令"
+              data-icon="copy"
+            ></button>
+          </div>
+          <pre id="install"></pre>
+          <a id="docs" target="_blank" rel="noopener"
+            >接入文档 <span data-icon="up"></span
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"></footer>
+    <dialog></dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/mascot.js"></script>
+    <script src="assets/documents.js"></script>
+    <script src="assets/project.js"></script>
+  </body>
+</html>

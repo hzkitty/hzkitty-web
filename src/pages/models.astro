@@ -1,0 +1,7 @@
+---
+import Site from "../layouts/Site.astro";
+import ModelWorkbench from "../components/ModelWorkbench";
+---
+<Site title="单模型体验 · RapidDoc" page="models" styles={["base", "workbench", "bench-nav", "models", "visual"]}>
+  <ModelWorkbench client:load />
+</Site>

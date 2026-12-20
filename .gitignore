@@ -1,0 +1,13 @@
+node_modules/
+node_modules.partial/
+.astro/
+.generated/
+dist/
+.backup-*/
+
+.staged/
+/hzkitty-*.zip
+/local-*.png
+/preview-*.png
+/previews/
+/assets/office.js

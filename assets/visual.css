@@ -1,0 +1,248 @@
+.task-progress:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px 12px;
+  color: #2754c7;
+  font-size: 12px;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.task-progress time {
+  color: #536986;
+}
+.task-progress progress {
+  width: 100%;
+  height: 7px;
+  grid-column: 1/-1;
+  accent-color: #345ef1;
+}
+.viewer .task-progress {
+  margin: 10px 18px;
+}
+.task-progress:not([hidden]) + .state {
+  display: none;
+}
+.facsimile {
+  display: block;
+  width: 100%;
+  background: white;
+  fill: #172540;
+  box-shadow: 0 1px 10px #163e831a;
+}
+.facsimile g {
+  cursor: pointer;
+}
+.facsimile rect {
+  fill: transparent;
+  vector-effect: non-scaling-stroke;
+}
+.facsimile g:is(:hover, .selected, :focus-visible) rect {
+  fill: #4578ff26;
+  stroke: #285cfa;
+  stroke-width: 1.5;
+}
+#result:has(.facsimile) {
+  padding: 16px;
+  background: #f4f7fd;
+}
+.plain img,
+.plain table {
+  max-width: 100%;
+  height: auto;
+}
+.plain img {
+  display: block;
+  width: auto;
+  margin: 1em auto;
+}
+.plain ul,
+.plain ol {
+  padding-left: 1.6em;
+  list-style: revert;
+}
+.plain li {
+  list-style: revert;
+}
+.plain h1 {
+  font-size: 1.65em;
+  line-height: 1.4;
+  margin: 0.6em 0;
+}
+.plain h2 {
+  font-size: 1.35em;
+}
+.plain pre,
+.plain table,
+.plain .katex-display {
+  display: block;
+  overflow: auto;
+}
+.plain table,
+.cell-grid {
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.plain td,
+.plain th,
+.cell-grid td,
+.cell-grid th {
+  border: 1px solid #cbd7ea;
+  padding: 0.38em 0.65em;
+}
+.plain th,
+.cell-grid tr:first-child {
+  background: #eff5ff;
+}
+.plain [data-ocr].selected,
+.sheet [data-ocr].selected,
+.cell-grid .selected {
+  background: #eaf1ff;
+  outline: 1px solid #6088fa;
+}
+.cell-grid {
+  width: 100%;
+  text-align: center;
+}
+.cell-grid :is(td, th) {
+  cursor: pointer;
+  min-width: 52px;
+}
+#result .cell-grid canvas,
+#result .entry canvas {
+  display: block;
+  box-shadow: none;
+  width: auto;
+  max-width: 100%;
+  max-height: 110px;
+  margin: auto;
+}
+#result .entry canvas {
+  margin: 9px 0;
+  max-height: 180px;
+}
+.formula-view {
+  padding: 24px 10px;
+  margin: 12px 0;
+  border: 1px solid #dee6fa;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 1.32em;
+  text-align: center;
+}
+.region-tip {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  max-width: min(300px, 90vw);
+  color: white;
+  padding: 4px 8px;
+  font: 12px/1.5 system-ui;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.status label[hidden],
+.modes button[hidden] {
+  display: none;
+}
+.viewer .status {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 36px;
+  gap: 8px;
+}
+#dimensions {
+  margin-right: auto;
+}
+@media (max-width: 480px) {
+  .toolbar:has([data-tab]) {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .toolbar .modes:has([data-tab]) {
+    gap: 9px;
+  }
+  .modes [data-tab] {
+    font-size: 13px;
+  }
+}
+.formula-view math {
+  width: max-content;
+  margin-inline: auto;
+}
+.settings {
+  display: grid;
+  gap: 10px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: #30456c;
+  padding: 14px 6px;
+  margin: 0 0 6px;
+}
+.settings legend {
+  font-weight: bold;
+  color: #536789;
+  padding-right: 5px;
+}
+.settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings input {
+  accent-color: #325fff;
+}
+#range {
+  width: 75px;
+  min-width: 0;
+  font-size: 12px;
+  padding: 5px;
+  border: 1px solid #dce5fa;
+  border-radius: 5px;
+}
+#again {
+  background: #eaf0ff;
+  color: #2756db;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 7px;
+}
+#again:disabled {
+  display: none;
+}
+#next,
+#prev {
+  color: #2756db;
+  white-space: nowrap;
+}
+#next:disabled,
+#prev:disabled {
+  opacity: 0.5;
+}
+.paper.office {
+  height: 100%;
+  min-height: 360px;
+  background: white;
+}
+.stage {
+  touch-action: pan-x pan-y;
+}
+.paper polygon[data-kind="table"] {
+  stroke: #009d82;
+  fill: #009d8210;
+}
+.paper polygon[data-kind="table"].selected {
+  fill: #009d8233;
+}
+.paper polygon[data-kind="equation"] {
+  stroke: #bf7516;
+}
+.cell-grid td {
+  padding: 12px 9px;
+  user-select: text;
+}
+.cell-grid tr:first-child {
+  font-weight: 600;
+  color: #20467b;
+}

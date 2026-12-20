@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>单模型体验 · RapidDoc</title>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/workbench.css" />
+    <link rel="stylesheet" href="assets/bench-nav.css" />
+    <link rel="stylesheet" href="assets/models.css" />
+    <link rel="stylesheet" href="assets/visual.css" />
+  </head>
+  <body data-page="models">
+    <header></header>
+    <div class="bench-nav"></div>
+    <main>
+      <aside>
+        <div class="rail-label">选择模型</div>
+        <div class="models"></div>
+        <div class="side-end">
+          <a href="rapiddoc.html">← &nbsp; 项目主页</a>
+        </div>
+      </aside>
+      <section class="viewer">
+        <div class="toolbar">
+          <button id="choose">打开图片</button
+          ><input
+            hidden
+            type="file"
+            id="file"
+            accept="image/png,image/jpeg"
+          /><button id="sample">使用示例</button><strong id="filename"></strong>
+          <div class="zoom">
+            <button id="minus" aria-label="缩小">−</button
+            ><button id="scale" title="适应窗口">适应</button
+            ><button id="plus" aria-label="放大">+</button>
+          </div>
+        </div>
+        <div class="compact">
+          <button id="pick-model"></button><button id="run-mobile"></button>
+        </div>
+        <div class="stage">
+          <div class="paper">
+            <img id="image" alt="待分析图片" /><svg
+              id="marks"
+              data-layer="models"
+              aria-label="检测结果"
+            ></svg>
+          </div>
+        </div>
+        <div class="status">
+          <span id="dimensions"></span
+          ><label hidden
+            ><input type="checkbox" id="reading-order" />阅读顺序</label
+          ><label><input type="checkbox" checked id="outline" />显示标注</label>
+        </div>
+      </section>
+      <section class="output">
+        <div class="info">
+          <div class="row">
+            <h1></h1>
+            <span id="engine"></span>
+          </div>
+          <p id="desc"></p>
+          <button id="run">运行模型</button>
+          <div class="state" role="status"></div>
+        </div>
+        <div class="toolbar">
+          <div class="modes">
+            <button data-tab="view">结果</button
+            ><button data-tab="lines">明细</button
+            ><button data-tab="text">全文</button
+            ><button data-tab="json">JSON</button>
+          </div>
+          <div class="export">
+            <button
+              id="copy"
+              aria-label="复制"
+              title="复制"
+              data-icon="copy"
+            ></button
+            ><button id="save">下载</button>
+          </div>
+        </div>
+        <div id="result"></div>
+        <div class="status">
+          <span id="summary"></span><button id="crop">裁剪选区</button>
+        </div>
+      </section>
+    </main>
+    <div class="mobile-bar">
+      <button data-pane="files">选模型</button
+      ><button data-pane="source">图片</button
+      ><button data-pane="result">结果</button>
+    </div>
+    <div class="drop">松开以打开图片</div>
+    <dialog></dialog>
+    <script src="assets/common.js"></script>
+    <script src="assets/bench-nav.js"></script>
+    <script src="assets/documents.js"></script>
+    <script src="assets/purify.min.js"></script>
+    <script src="assets/katex.min.js"></script>
+    <script src="assets/visual.js"></script>
+    <script src="assets/inference.js"></script>
+    <script src="assets/sample-data.js"></script>
+    <script src="assets/recognition.js"></script>
+    <script src="assets/models.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+---
+import Site from "../layouts/Site.astro";
+import DocumentWorkbench from "../components/DocumentWorkbench";
+---
+<Site title="在线体验 · RapidDoc · HZKitty" page="workbench" styles={["base", "documents", "workbench", "bench-nav", "visual"]}>
+  <DocumentWorkbench client:load />
+</Site>

@@ -1,0 +1,187 @@
+body {
+  --bg: #f8f7f2;
+  --ink: #1b1b19;
+  --muted: #706e68;
+  --line: #d7d5cd;
+  --accent: #d74228;
+}
+.wrap {
+  width: min(1180px, 84%);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero .wrap {
+  padding: clamp(55px, 6.4vw, 105px) 0 clamp(68px, 7.1vw, 126px);
+}
+.intro small {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+  font-size: 12px;
+}
+.intro i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.intro h1 {
+  font:
+    normal clamp(90px, 8.6vw, 136px) / 0.93 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 26px 0 28px;
+}
+.intro em {
+  color: var(--accent);
+  font-style: normal;
+}
+.intro p {
+  line-height: 1.9;
+  font-size: clamp(16px, 1.22vw, 19px);
+  color: #54534e;
+}
+.intro .btn {
+  border-radius: 40px;
+  padding-inline: 26px;
+}
+.actions button {
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 8px;
+}
+.hero canvas {
+  position: absolute;
+  width: min(68%, 1120px);
+  height: 100%;
+  object-fit: fill;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+#projects {
+  border-top: 1px solid var(--line);
+}
+.sectionhead h2 {
+  letter-spacing: 0.04em;
+  font-size: 23px;
+}
+.project {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+  border-block: 1px solid var(--line);
+  padding: 30px 0;
+}
+.logo,
+.round {
+  display: grid;
+  place-items: center;
+}
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #e8e6dd;
+  color: var(--ink);
+}
+.logo svg {
+  width: 34px;
+  height: 34px;
+}
+.name {
+  flex: 1;
+}
+.name strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -1px;
+}
+.name > span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.round {
+  border: 1px solid var(--line);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  margin-left: 30px;
+}
+.round svg {
+  width: 23px;
+  height: 23px;
+}
+.project:hover .round {
+  background: var(--ink);
+  color: var(--bg);
+}
+.here {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 9px;
+  text-decoration-color: var(--accent);
+}
+@media (max-width: 960px) {
+  .hero canvas {
+    width: 65%;
+    height: 85%;
+  }
+  .project .tags {
+    display: none;
+  }
+  .wrap {
+    width: 89%;
+  }
+}
+@media (max-width: 720px) {
+  .hero .wrap {
+    padding: 38px 0 0;
+  }
+  .hero canvas {
+    width: 113%;
+    height: auto;
+    display: block;
+    position: relative;
+    right: auto;
+    margin: -7px 0 0 -13%;
+  }
+  .intro h1 {
+    font-size: clamp(75px, 18vw, 108px);
+    margin: 22px 0;
+  }
+  .project {
+    gap: 13px;
+  }
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+  .round {
+    margin: 0;
+    width: 32px;
+    height: 32px;
+  }
+  .name > span {
+    font-size: 12px;
+  }
+  .name strong {
+    font-size: 21px;
+  }
+  .sectionhead {
+    margin: 25px 0 16px;
+  }
+  .actions {
+    margin-top: 25px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+}
