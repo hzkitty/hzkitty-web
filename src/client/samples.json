@@ -1,291 +1,965 @@
 [
   {
-    "id": "ridge",
-    "label": "科普图文",
-    "file": "山谷里的逆温层.pdf",
-    "page": 1,
+    "id": "paper",
+    "label": "双栏论文",
+    "file": "电机与控制应用_双栏论文.pdf",
+    "tag": "双栏 · 图表",
+    "page": 4,
     "type": "PDF",
     "records": [
       {
-        "type": "text",
-        "text": "山谷里的逆温层",
-        "text_level": 1,
         "bbox": [
-          89,
-          95,
-          502,
-          146
+          103,
+          91,
+          484,
+          128
         ],
-        "page_idx": 0
+        "page_idx": 0,
+        "text": "上下方掠过带走一定热量的模型，可以等效为静态空气以一定对流换热系数带走翅片热量的模型。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
       },
       {
-        "type": "image",
-        "img_path": "/examples/ridge-art.png",
+        "bbox": [
+          145,
+          134,
+          444,
+          253
+        ],
         "image_caption": [],
         "image_footnote": [],
-        "bbox": [
-          85,
-          179,
-          910,
-          439
-        ],
-        "page_idx": 0
+        "img_path": "/examples/paper-fig-1.webp",
+        "page_idx": 0,
+        "type": "image",
+        "original_label": "image",
+        "original_label_zh": "图片",
+        "processed_label_zh": "图片"
       },
       {
-        "type": "text",
-        "text": "清晨，山腰为什么比谷底暖？",
-        "text_level": 1,
         "bbox": [
-          83,
-          472,
+          185,
+          263,
+          402,
+          278
+        ],
+        "page_idx": 0,
+        "text": "图4 翅片等效传热模型示意图",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          101,
+          292,
           486,
-          505
+          504
         ],
-        "page_idx": 0
+        "page_idx": 0,
+        "text": "首先建立单级流-固耦合传热模型。单级翅片的三维模型图如图5所示，截取了6根均布铝热管的一段。在1个单级流-固耦合传热模型单元中，截取的铝热管两端距离翅片表面的长度均等于各翅片间的间距。冷却风从翅片的上下表面沿一定方向吹过，与翅片进行热交换带走热量。为便于计算，假设热管与空气不发生热交换。单级翅片模拟参数如表1所示。计算收敛后得到在采用壁面函数条件下，翅片与空气的平均对流换热系数 $h_{ avg }$ ,而环境温度取空气平均温度 $T_{\\mathrm{avg}}$ ,利用这2个参数建立翅片等效传热模型。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
       },
       {
-        "type": "text",
-        "text": "晴朗、风小的夜里，地面不断向外辐射热量。贴近地面的空气随之冷却，沿山坡向下流动，在谷底汇成一层冷空气。此时沿着山路往上走，气温反而可能升高。",
         "bbox": [
-          82,
-          525,
-          891,
-          633
+          138,
+          508,
+          451,
+          559
         ],
-        "page_idx": 0
+        "image_caption": [],
+        "image_footnote": [],
+        "img_path": "/examples/paper-fig-2.webp",
+        "page_idx": 0,
+        "type": "image",
+        "original_label": "image",
+        "original_label_zh": "图片",
+        "processed_label_zh": "图片"
       },
       {
-        "type": "text",
-        "text": "雾的上缘是一条线索",
-        "text_level": 1,
         "bbox": [
-          84,
-          668,
-          377,
-          700
+          201,
+          570,
+          387,
+          584
         ],
-        "page_idx": 0
+        "page_idx": 0,
+        "text": "图5 单级翅片模型三维图",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
       },
       {
-        "type": "text",
-        "text": "当谷底的空气冷却到露点，水汽凝结成雾滴。日出后，山坡先被阳光照亮，谷底却还笼罩在雾中。随着地面逐渐升温，空气上下混合，雾层也慢慢消散。",
         "bbox": [
-          82,
-          721,
-          891,
-          827
+          209,
+          600,
+          380,
+          614
         ],
-        "page_idx": 0
-      }
-    ],
-    "markdown": "# 山谷里的逆温层\n\n![](/examples/ridge-art.png)\n\n# 清晨，山腰为什么比谷底暖？\n\n晴朗、风小的夜里，地面不断向外辐射热量。贴近地面的空气随之冷却，沿山坡向下流动，在谷底汇成一层冷空气。此时沿着山路往上走，气温反而可能升高。\n\n# 雾的上缘是一条线索\n\n当谷底的空气冷却到露点，水汽凝结成雾滴。日出后，山坡先被阳光照亮，谷底却还笼罩在雾中。随着地面逐渐升温，空气上下混合，雾层也慢慢消散。"
-  },
-  {
-    "id": "scores",
-    "label": "评测表格",
-    "file": "文档解析评测简报.pdf",
-    "page": 1,
-    "type": "PDF",
-    "records": [
-      {
+        "page_idx": 0,
+        "text": "表1 单级翅片模拟参数",
         "type": "text",
-        "text": "文档解析评测简报",
-        "text_level": 1,
-        "bbox": [
-          86,
-          95,
-          560,
-          147
-        ],
-        "page_idx": 0
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
       },
       {
-        "type": "text",
-        "text": "在 OmniDocBench v1.6 的 1,651 页文档上，RapidDoc 综合得分为93.5089。下表列出综合得分最接近的几项公开结果，便于对照公式与表格两类任务。",
         "bbox": [
-          82,
-          186,
-          910,
-          293
+          105,
+          618,
+          481,
+          680
         ],
-        "page_idx": 0
-      },
-      {
-        "type": "text",
-        "text": "各项得分对照",
-        "bbox": [
-          84,
-          328,
-          281,
-          361
-        ],
-        "page_idx": 0
-      },
-      {
-        "type": "table",
-        "img_path": "images/14915c12ae381e11452d37732e708fdb4a88abfe1dd107dff9852a8346a5a7b4.png",
+        "img_path": "images/573e59ba7b727ed8ca7a38f66ac639ae88f0a0ad4c03604897e5dbd3ee6b1faa.png",
+        "page_idx": 0,
+        "table_body": "<table><tr><td>冷却介质</td><td>热源$功率 / W$</td><td>入口$温度 / °C$</td><td>入口速度/ $(m \\cdot s^{-1})$</td><td>出口相对$压强 /Pa$</td><td>出口$温度/ °C$</td></tr><tr><td>$空气$</td><td>100</td><td>40</td><td>6.9</td><td>0</td><td>40</td></tr></table>",
         "table_caption": [],
         "table_footnote": [],
-        "table_body": "<table><tbody><tr><td>模型</td><td>综合得分</td><td>公式 CDM</td><td>表格 TEDS</td></tr><tr><td>Qianfan-OCR</td><td>93.90</td><td>95.08</td><td>90.53</td></tr><tr><td>Youtu-Parsing</td><td>93.74</td><td>93.63</td><td>92.02</td></tr><tr><td>Ovis2.6-30B-A3B</td><td>93.70</td><td>95.17</td><td>89.44</td></tr><tr><td>RapidDoc</td><td>93.5089</td><td>95.0511</td><td>90.0474</td></tr><tr><td>Logics-Parsing-v2</td><td>93.33</td><td>95.65</td><td>88.42</td></tr><tr><td>ABot-OCR</td><td>93.30</td><td>94.86</td><td>88.69</td></tr><tr><td>FireRed-OCR</td><td>93.26</td><td>95.44</td><td>88.04</td></tr></tbody></table>",
-        "bbox": [
-          87,
-          386,
-          910,
-          773
-        ],
-        "page_idx": 0
+        "type": "table",
+        "original_label": "table",
+        "original_label_zh": "表格",
+        "processed_label_zh": "表格"
       },
       {
+        "bbox": [
+          102,
+          694,
+          485,
+          751
+        ],
+        "page_idx": 0,
+        "text": "根据调查，中国城市汽车的平均行驶速度为2 $4.6\\  km/h$ ,不考虑汽车进气栅等影响，到达电机散热翅片附近的风速约为 $6.9\\  m/s$ o",
         "type": "text",
-        "text": "如何阅读表格",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          102,
+          754,
+          317,
+          769
+        ],
+        "page_idx": 0,
+        "text": "2.3 整机冷却模型的建立",
         "text_level": 1,
-        "bbox": [
-          83,
-          804,
-          282,
-          837
-        ],
-        "page_idx": 0
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
       },
       {
-        "type": "text",
-        "text": "三列分数均为越高越好。公式看重符号及其相对位置，表格同时考察单元格内容与结构。综合得分还考虑正文识别的表现。",
         "bbox": [
-          84,
-          857,
-          893,
-          925
+          103,
+          774,
+          484,
+          849
         ],
-        "page_idx": 0
+        "page_idx": 0,
+        "text": "根据上述假设和翅片等效冷却模型，建立基于热管的风冷系统整机冷却模型，如图6所 $ 示。$ 整机冷却模型由电机定子铁心、定子线圈、热管及多级散热翅片组成。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          102,
+          852,
+          485,
+          910
+        ],
+        "page_idx": 0,
+        "text": "根据假设(3)，赋予翅片第三类边界条件，平均对流换热系数由基于流-固耦合传热模型计算得出。热源部分则根据电机的铜耗和铁耗分别赋",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          609,
+          94,
+          801,
+          195
+        ],
+        "image_caption": [],
+        "image_footnote": [],
+        "img_path": "/examples/paper-fig-3.webp",
+        "page_idx": 0,
+        "type": "image",
+        "original_label": "image",
+        "original_label_zh": "图片",
+        "processed_label_zh": "图片"
+      },
+      {
+        "bbox": [
+          663,
+          201,
+          754,
+          214
+        ],
+        "page_idx": 0,
+        "text": "(a) 结构示意图",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          605,
+          217,
+          804,
+          316
+        ],
+        "image_caption": [],
+        "image_footnote": [],
+        "img_path": "/examples/paper-fig-4.webp",
+        "page_idx": 0,
+        "type": "image",
+        "original_label": "image",
+        "original_label_zh": "图片",
+        "processed_label_zh": "图片"
+      },
+      {
+        "bbox": [
+          664,
+          316,
+          759,
+          330
+        ],
+        "page_idx": 0,
+        "text": "(b) 有限元模型",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          634,
+          340,
+          774,
+          355
+        ],
+        "page_idx": 0,
+        "text": "图6 整机冷却模型",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          511,
+          369,
+          896,
+          602
+        ],
+        "page_idx": 0,
+        "text": "予线圈和铁心体积源项。根据实际情况，绕组线圈和铁心槽间还应放置槽间绝缘纸。由于其厚度仅0.35mm,不宜直接建模，因此在Fluent中作为接触面接触条件设置。线圈采用外包绝缘的铜线绕制，其轴向和径向的导热系数有很大差异，须由试验测定。同样，铁心为表面涂有绝缘漆层的硅钢片叠压而成，其轴向与径向导热系数也有很大差异，亦须试验测定。热管导热系数为实测后圆整值，整机风冷冷却有限元模型参数设定如表2所示。为提升运算速度，基本网格尺寸为2mm，均采用结构化网格，局部接触面网格细化，最终网格数量为 $34 \\times 10^{6}$ ,节点数为 $2.14 \\times 10^{6}$",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          603,
+          613,
+          805,
+          627
+        ],
+        "page_idx": 0,
+        "text": "表2 有限元模拟相关参数表",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          517,
+          630,
+          892,
+          900
+        ],
+        "img_path": "images/3ff57cd4c05ba4dd216e5639caa26df3a122630b9a27c9a049b179537fc76c6d.png",
+        "page_idx": 0,
+        "table_body": "<table><tr><td>参数名称</td><td></td><td>参数值</td></tr><tr><td rowspan=\"2\">铜耗/kW</td><td>额定</td><td>3.2</td></tr><tr><td>峰值</td><td>4.2</td></tr><tr><td rowspan=\"2\">铁耗/kW</td><td>额定</td><td>0.4</td></tr><tr><td>峰值</td><td>0.8</td></tr><tr><td rowspan=\"2\">工作制</td><td>额定</td><td>S1连续工作制</td></tr><tr><td>峰值</td><td>S3断续工作制</td></tr><tr><td>流体平均温度/K</td><td></td><td>313</td></tr><tr><td>线圈导热系数/</td><td>轴向</td><td>367</td></tr><tr><td>$\\left( \\mathrm{W} \\cdot \\mathrm{m}^{-1} \\cdot \\mathrm{K}^{-1} \\right)$</td><td>径向</td><td>1.56</td></tr><tr><td>铁心导热系数/</td><td>轴向</td><td>4.43</td></tr><tr><td>$\\left( \\mathrm{W} \\cdot \\mathrm{m}^{-1} \\cdot \\mathrm{K}^{-1} \\right)$</td><td>径向</td><td>39</td></tr><tr><td>绝缘纸导热系数/ $\\left( \\mathrm{W} \\cdot \\mathrm{m}^{-1} \\cdot \\mathrm{K}^{-1} \\right)$</td><td>1</td><td>0.18</td></tr><tr><td colspan=\"3\">铝热管尺寸$V \\mathrm { m m }$ 60×3×780</td></tr><tr><td>铝热管导热系数/ $( \\mathrm{W} \\cdot \\mathrm{m}^{-2} \\cdot \\mathrm{K}^{-1} )$</td><td>)</td><td>400 000</td></tr><tr><td>绝缘纸厚度$/ \\mathrm { m m }$</td><td></td><td>0.35</td></tr><tr><td>翅片层数</td><td></td><td>36</td></tr><tr><td>翅片尺寸</td><td></td><td>φ400 mm×1 mm</td></tr></table>",
+        "table_caption": [],
+        "table_footnote": [],
+        "type": "table",
+        "original_label": "table",
+        "original_label_zh": "表格",
+        "processed_label_zh": "表格"
       }
     ],
-    "markdown": "# 文档解析评测简报\n\n在 OmniDocBench v1.6 的 1,651 页文档上，RapidDoc 综合得分为93.5089。下表列出综合得分最接近的几项公开结果，便于对照公式与表格两类任务。\n\n各项得分对照\n\n<table><tbody><tr><td>模型</td><td>综合得分</td><td>公式 CDM</td><td>表格 TEDS</td></tr><tr><td>Qianfan-OCR</td><td>93.90</td><td>95.08</td><td>90.53</td></tr><tr><td>Youtu-Parsing</td><td>93.74</td><td>93.63</td><td>92.02</td></tr><tr><td>Ovis2.6-30B-A3B</td><td>93.70</td><td>95.17</td><td>89.44</td></tr><tr><td>RapidDoc</td><td>93.5089</td><td>95.0511</td><td>90.0474</td></tr><tr><td>Logics-Parsing-v2</td><td>93.33</td><td>95.65</td><td>88.42</td></tr><tr><td>ABot-OCR</td><td>93.30</td><td>94.86</td><td>88.69</td></tr><tr><td>FireRed-OCR</td><td>93.26</td><td>95.44</td><td>88.04</td></tr></tbody></table>\n\n# 如何阅读表格\n\n三列分数均为越高越好。公式看重符号及其相对位置，表格同时考察单元格内容与结构。综合得分还考虑正文识别的表现。"
+    "markdown": "上下方掠过带走一定热量的模型，可以等效为静态空气以一定对流换热系数带走翅片热量的模型。\n\n![](/examples/paper-fig-1.webp)\n\n图4 翅片等效传热模型示意图\n\n首先建立单级流-固耦合传热模型。单级翅片的三维模型图如图5所示，截取了6根均布铝热管的一段。在1个单级流-固耦合传热模型单元中，截取的铝热管两端距离翅片表面的长度均等于各翅片间的间距。冷却风从翅片的上下表面沿一定方向吹过，与翅片进行热交换带走热量。为便于计算，假设热管与空气不发生热交换。单级翅片模拟参数如表1所示。计算收敛后得到在采用壁面函数条件下，翅片与空气的平均对流换热系数 $h_{ avg }$ ,而环境温度取空气平均温度 $T_{\\mathrm{avg}}$ ,利用这2个参数建立翅片等效传热模型。\n\n![](/examples/paper-fig-2.webp)\n\n图5 单级翅片模型三维图\n\n表1 单级翅片模拟参数\n\n<table><tr><td>冷却介质</td><td>热源$功率 / W$</td><td>入口$温度 / °C$</td><td>入口速度/ $(m \\cdot s^{-1})$</td><td>出口相对$压强 /Pa$</td><td>出口$温度/ °C$</td></tr><tr><td>$空气$</td><td>100</td><td>40</td><td>6.9</td><td>0</td><td>40</td></tr></table>\n\n根据调查，中国城市汽车的平均行驶速度为2 $4.6\\  km/h$ ,不考虑汽车进气栅等影响，到达电机散热翅片附近的风速约为 $6.9\\  m/s$ o\n\n# 2.3 整机冷却模型的建立\n\n根据上述假设和翅片等效冷却模型，建立基于热管的风冷系统整机冷却模型，如图6所 $ 示。$ 整机冷却模型由电机定子铁心、定子线圈、热管及多级散热翅片组成。\n\n根据假设(3)，赋予翅片第三类边界条件，平均对流换热系数由基于流-固耦合传热模型计算得出。热源部分则根据电机的铜耗和铁耗分别赋\n\n![](/examples/paper-fig-3.webp)\n\n(a) 结构示意图\n\n![](/examples/paper-fig-4.webp)\n\n(b) 有限元模型\n\n图6 整机冷却模型\n\n予线圈和铁心体积源项。根据实际情况，绕组线圈和铁心槽间还应放置槽间绝缘纸。由于其厚度仅0.35mm,不宜直接建模，因此在Fluent中作为接触面接触条件设置。线圈采用外包绝缘的铜线绕制，其轴向和径向的导热系数有很大差异，须由试验测定。同样，铁心为表面涂有绝缘漆层的硅钢片叠压而成，其轴向与径向导热系数也有很大差异，亦须试验测定。热管导热系数为实测后圆整值，整机风冷冷却有限元模型参数设定如表2所示。为提升运算速度，基本网格尺寸为2mm，均采用结构化网格，局部接触面网格细化，最终网格数量为 $34 \\times 10^{6}$ ,节点数为 $2.14 \\times 10^{6}$\n\n表2 有限元模拟相关参数表\n\n<table><tr><td>参数名称</td><td></td><td>参数值</td></tr><tr><td rowspan=\"2\">铜耗/kW</td><td>额定</td><td>3.2</td></tr><tr><td>峰值</td><td>4.2</td></tr><tr><td rowspan=\"2\">铁耗/kW</td><td>额定</td><td>0.4</td></tr><tr><td>峰值</td><td>0.8</td></tr><tr><td rowspan=\"2\">工作制</td><td>额定</td><td>S1连续工作制</td></tr><tr><td>峰值</td><td>S3断续工作制</td></tr><tr><td>流体平均温度/K</td><td></td><td>313</td></tr><tr><td>线圈导热系数/</td><td>轴向</td><td>367</td></tr><tr><td>$\\left( \\mathrm{W} \\cdot \\mathrm{m}^{-1} \\cdot \\mathrm{K}^{-1} \\right)$</td><td>径向</td><td>1.56</td></tr><tr><td>铁心导热系数/</td><td>轴向</td><td>4.43</td></tr><tr><td>$\\left( \\mathrm{W} \\cdot \\mathrm{m}^{-1} \\cdot \\mathrm{K}^{-1} \\right)$</td><td>径向</td><td>39</td></tr><tr><td>绝缘纸导热系数/ $\\left( \\mathrm{W} \\cdot \\mathrm{m}^{-1} \\cdot \\mathrm{K}^{-1} \\right)$</td><td>1</td><td>0.18</td></tr><tr><td colspan=\"3\">铝热管尺寸$V \\mathrm { m m }$ 60×3×780</td></tr><tr><td>铝热管导热系数/ $( \\mathrm{W} \\cdot \\mathrm{m}^{-2} \\cdot \\mathrm{K}^{-1} )$</td><td>)</td><td>400 000</td></tr><tr><td>绝缘纸厚度$/ \\mathrm { m m }$</td><td></td><td>0.35</td></tr><tr><td>翅片层数</td><td></td><td>36</td></tr><tr><td>翅片尺寸</td><td></td><td>φ400 mm×1 mm</td></tr></table>"
   },
   {
-    "id": "math",
-    "label": "数学讲义",
-    "file": "一条直线如何拟合数据.pdf",
+    "id": "finance",
+    "label": "财报表格",
+    "file": "比亚迪2025Q1财报摘要.pdf",
+    "tag": "财报 · 双表",
+    "page": 2,
+    "type": "PDF",
+    "records": [
+      {
+        "bbox": [
+          90,
+          87,
+          258,
+          104
+        ],
+        "page_idx": 0,
+        "text": "一、主要财务数据",
+        "text_level": 1,
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
+      },
+      {
+        "bbox": [
+          99,
+          122,
+          355,
+          138
+        ],
+        "page_idx": 0,
+        "text": "（一） 主要会计数据和财务指标",
+        "text_level": 1,
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
+      },
+      {
+        "bbox": [
+          92,
+          156,
+          398,
+          170
+        ],
+        "page_idx": 0,
+        "text": "公司是否需追溯调整或重述以前年度会计数据",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          93,
+          174,
+          163,
+          186
+        ],
+        "page_idx": 0,
+        "text": "□是 否",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          83,
+          185,
+          897,
+          391
+        ],
+        "img_path": "images/29b1c4282fb827ea492c6c67e9a28ec3e2ce8cf4e663fa5840b1e5da549f16e9.png",
+        "page_idx": 0,
+        "table_body": "<table><tr><td></td><td>本报告期</td><td>上年同期</td><td>本报告期比上年同期增减（%）</td></tr><tr><td>营业收入（元）</td><td>170,360,448,000.00</td><td>124,944,397,000.00</td><td>36.35%</td></tr><tr><td>归属于上市公司股东的净利润（元）</td><td>9,154,985,000.00</td><td>4,568,793,000.00</td><td>100.38%</td></tr><tr><td>归属于上市公司股东的扣除非经常性损益的净利润（元）</td><td>8,171,627,000.00</td><td>3,751,980,000.00</td><td>117.80%</td></tr><tr><td>经营活动产生的现金流量净额（元）</td><td>8,580,961,000.00</td><td>10,227,984,000.00</td><td>-16.10%</td></tr><tr><td>基本每股收益（元/股）</td><td>3.12</td><td>1.57</td><td>98.73%</td></tr><tr><td>稀释每股收益（元/股）</td><td>3.12</td><td>1.57</td><td>98.73%</td></tr><tr><td>加权平均净资产收益率</td><td>4.37%</td><td>3.24%</td><td>1.13%</td></tr><tr><td></td><td>本报告期末</td><td>上年度末</td><td>本报告期末比上年度末增减（%）</td></tr><tr><td>总资产（元）</td><td>840,527,145,000.00</td><td>783,355,855,000.00</td><td>7.30%</td></tr><tr><td>归属于上市公司股东的所有者权益（元）</td><td>233,361,322,000.00</td><td>185,251,104,000.00</td><td>25.97%</td></tr></table>",
+        "table_caption": [],
+        "table_footnote": [],
+        "type": "table",
+        "original_label": "table",
+        "original_label_zh": "表格",
+        "processed_label_zh": "表格"
+      },
+      {
+        "bbox": [
+          98,
+          422,
+          355,
+          439
+        ],
+        "page_idx": 0,
+        "text": "（二） 非经常性损益项目和金额",
+        "text_level": 1,
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
+      },
+      {
+        "bbox": [
+          92,
+          457,
+          208,
+          470
+        ],
+        "page_idx": 0,
+        "text": "适用 □不适用",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          835,
+          471,
+          896,
+          484
+        ],
+        "page_idx": 0,
+        "text": "单位：元",
+        "type": "text",
+        "original_label": "vision_footnote",
+        "original_label_zh": "图表脚注",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          82,
+          483,
+          897,
+          731
+        ],
+        "img_path": "images/ac05934c21b31c33eee49c6418dc5c9825ff3bb51cba4328ec92d0a5f5593421.png",
+        "page_idx": 0,
+        "table_body": "<table><tr><td>项目</td><td>本报告期金额</td><td>说明</td></tr><tr><td>非流动性资产处置损益（包括已计提资产减值准备的冲销部分）</td><td>-247,483,000.00</td><td></td></tr><tr><td>计入当期损益的政府补助（与公司正常经营业务密切相关、符合国家政策规定、按照确定的标准享有、对公司损益产生持续影响的政府补助除外）</td><td>450,821,000.00</td><td>主要是与汽车及汽车相关产品有关的政府补助</td></tr><tr><td>除同公司正常经营业务相关的有效套期保值业务外，非金融企业持有金融资产和金融负债产生的公允价值变动损益以及处置金融资产和金融负债产生的损益</td><td>489,398,000.00</td><td></td></tr><tr><td>单独进行减值测试的应收款项减值准备转回</td><td>205,000.00</td><td></td></tr><tr><td>除上述各项之外的其他营业外收入和支出</td><td>496,780,000.00</td><td></td></tr><tr><td>减：所得税影响额少数股东权益影响额（税后）</td><td>177,664,000.00 28,699,000.00</td><td></td></tr><tr><td>合计</td><td>983,358,000.00</td><td></td></tr></table>",
+        "table_caption": [],
+        "table_footnote": [],
+        "type": "table",
+        "original_label": "table",
+        "original_label_zh": "表格",
+        "processed_label_zh": "表格"
+      },
+      {
+        "bbox": [
+          92,
+          745,
+          430,
+          758
+        ],
+        "page_idx": 0,
+        "text": "其他符合非经常性损益定义的损益项目的具体情况",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          91,
+          759,
+          209,
+          772
+        ],
+        "page_idx": 0,
+        "text": "□适用 不适用",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          91,
+          776,
+          511,
+          790
+        ],
+        "page_idx": 0,
+        "text": "公司不存在其他符合非经常性损益定义的损益项目的具体情况。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          91,
+          791,
+          899,
+          821
+        ],
+        "page_idx": 0,
+        "text": "将《公开发行证券的公司信息披露解释性公告第 1 号——非经常性损益》中列举的非经常性损益项目界定为经常性损益项目的情况说明",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          92,
+          823,
+          209,
+          836
+        ],
+        "page_idx": 0,
+        "text": "□适用 不适用",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          91,
+          836,
+          899,
+          866
+        ],
+        "page_idx": 0,
+        "text": "公司不存在将《公开发行证券的公司信息披露解释性公告第 1 号——非经常性损益》中列举的非经常性损益项目界定为经常性损益的项目的情形。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      }
+    ],
+    "markdown": "# 一、主要财务数据\n\n# （一） 主要会计数据和财务指标\n\n公司是否需追溯调整或重述以前年度会计数据\n\n□是 否\n\n<table><tr><td></td><td>本报告期</td><td>上年同期</td><td>本报告期比上年同期增减（%）</td></tr><tr><td>营业收入（元）</td><td>170,360,448,000.00</td><td>124,944,397,000.00</td><td>36.35%</td></tr><tr><td>归属于上市公司股东的净利润（元）</td><td>9,154,985,000.00</td><td>4,568,793,000.00</td><td>100.38%</td></tr><tr><td>归属于上市公司股东的扣除非经常性损益的净利润（元）</td><td>8,171,627,000.00</td><td>3,751,980,000.00</td><td>117.80%</td></tr><tr><td>经营活动产生的现金流量净额（元）</td><td>8,580,961,000.00</td><td>10,227,984,000.00</td><td>-16.10%</td></tr><tr><td>基本每股收益（元/股）</td><td>3.12</td><td>1.57</td><td>98.73%</td></tr><tr><td>稀释每股收益（元/股）</td><td>3.12</td><td>1.57</td><td>98.73%</td></tr><tr><td>加权平均净资产收益率</td><td>4.37%</td><td>3.24%</td><td>1.13%</td></tr><tr><td></td><td>本报告期末</td><td>上年度末</td><td>本报告期末比上年度末增减（%）</td></tr><tr><td>总资产（元）</td><td>840,527,145,000.00</td><td>783,355,855,000.00</td><td>7.30%</td></tr><tr><td>归属于上市公司股东的所有者权益（元）</td><td>233,361,322,000.00</td><td>185,251,104,000.00</td><td>25.97%</td></tr></table>\n\n# （二） 非经常性损益项目和金额\n\n适用 □不适用\n\n单位：元\n\n<table><tr><td>项目</td><td>本报告期金额</td><td>说明</td></tr><tr><td>非流动性资产处置损益（包括已计提资产减值准备的冲销部分）</td><td>-247,483,000.00</td><td></td></tr><tr><td>计入当期损益的政府补助（与公司正常经营业务密切相关、符合国家政策规定、按照确定的标准享有、对公司损益产生持续影响的政府补助除外）</td><td>450,821,000.00</td><td>主要是与汽车及汽车相关产品有关的政府补助</td></tr><tr><td>除同公司正常经营业务相关的有效套期保值业务外，非金融企业持有金融资产和金融负债产生的公允价值变动损益以及处置金融资产和金融负债产生的损益</td><td>489,398,000.00</td><td></td></tr><tr><td>单独进行减值测试的应收款项减值准备转回</td><td>205,000.00</td><td></td></tr><tr><td>除上述各项之外的其他营业外收入和支出</td><td>496,780,000.00</td><td></td></tr><tr><td>减：所得税影响额少数股东权益影响额（税后）</td><td>177,664,000.00 28,699,000.00</td><td></td></tr><tr><td>合计</td><td>983,358,000.00</td><td></td></tr></table>\n\n其他符合非经常性损益定义的损益项目的具体情况\n\n□适用 不适用\n\n公司不存在其他符合非经常性损益定义的损益项目的具体情况。\n\n将《公开发行证券的公司信息披露解释性公告第 1 号——非经常性损益》中列举的非经常性损益项目界定为经常性损益项目的情况说明\n\n□适用 不适用\n\n公司不存在将《公开发行证券的公司信息披露解释性公告第 1 号——非经常性损益》中列举的非经常性损益项目界定为经常性损益的项目的情形。"
+  },
+  {
+    "id": "formula",
+    "label": "公式教材",
+    "file": "车辆动力学_公式与表格.pdf",
+    "tag": "扫描 · 公式",
+    "page": 4,
+    "type": "PDF",
+    "records": [
+      {
+        "bbox": [
+          114,
+          113,
+          916,
+          159
+        ],
+        "page_idx": 0,
+        "text": "为计算在硬路面上的滚动阻力，已经提出了许多经验公式。例如，在混凝土路面上，轿车的滚动阻力系数可按下式计算：",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          414,
+          158,
+          612,
+          199
+        ],
+        "img_path": "images/d52a595e69aa9ceb7b84b43a136a1b34898ba55b2191fb5166ca3527c298ee71.png",
+        "page_idx": 0,
+        "text": "$$\nf_{\\mathrm{r}}=f_{0}+f_{\\mathrm{s}}\\left(\\frac{V}{100}\\right)^{2.5}\\tag{2-6}\n$$",
+        "text_format": "latex",
+        "type": "equation",
+        "original_label": "display_formula",
+        "original_label_zh": "独立公式",
+        "processed_label_zh": "公式"
+      },
+      {
+        "bbox": [
+          116,
+          204,
+          723,
+          226
+        ],
+        "page_idx": 0,
+        "text": "式中， $V$ 为车速 $( \\mathrm{km/h} ) ; f_0$ 和 $f _ { s }$ 取决于轮胎的充气压力[2]。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          114,
+          227,
+          918,
+          272
+        ],
+        "page_idx": 0,
+        "text": "在车辆性能计算中，足以认为滚动阻力系数是速度的线性函数。对混凝土路面上行驶的轿车，可应用如下适合于最一般充气压力范围的计算式[2]：",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          413,
+          275,
+          616,
+          313
+        ],
+        "img_path": "images/4cbb165264915fbc48d512dc54d01ce2867082d07607b2151fdd8aa4c8e72754.png",
+        "page_idx": 0,
+        "text": "$$\nf_{\\mathrm{r}} = 0.01\\left(1 + \\frac{V}{160}\\right)\\tag{2-7}\n$$",
+        "text_format": "latex",
+        "type": "equation",
+        "original_label": "display_formula",
+        "original_label_zh": "独立公式",
+        "processed_label_zh": "公式"
+      },
+      {
+        "bbox": [
+          117,
+          317,
+          921,
+          362
+        ],
+        "page_idx": 0,
+        "text": "上式以车速可直至128km/h的满意计算精度，给出了滚动阻力系数 $f _ { \\mathbf { r } }$ 的预计值。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          421,
+          372,
+          617,
+          389
+        ],
+        "page_idx": 0,
+        "text": "表 2-1 滚动阻力系数",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          120,
+          390,
+          921,
+          583
+        ],
+        "img_path": "images/dbc4738b597bf60dd74e8b472a45aa69734c91e64d97afbb49152d39ea4c91ac.png",
+        "page_idx": 0,
+        "table_body": "<table><tr><td>状况</td><td>滚动阻力系数</td></tr><tr><td>混凝土或沥青路面上的汽车轮胎</td><td>0.013</td></tr><tr><td>压实的沙砾路面上的汽车轮胎</td><td>0.02</td></tr><tr><td>沥青碎石路</td><td>0.025</td></tr><tr><td>未铺路面</td><td>0.05</td></tr><tr><td>田野</td><td>0.1~0.35</td></tr><tr><td>混凝土或沥青路面上的载货汽车轮胎</td><td>0.006~0.01</td></tr><tr><td>铁轨上的车轮</td><td>0.001~0.002</td></tr></table>",
+        "table_caption": [],
+        "table_footnote": [],
+        "type": "table",
+        "original_label": "table",
+        "original_label_zh": "表格",
+        "processed_label_zh": "表格"
+      },
+      {
+        "bbox": [
+          119,
+          604,
+          298,
+          622
+        ],
+        "page_idx": 0,
+        "text": "2.2.2 空气阻力",
+        "text_level": 1,
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
+      },
+      {
+        "bbox": [
+          120,
+          625,
+          924,
+          669
+        ],
+        "page_idx": 0,
+        "text": "以特定速度运动的车辆将遇到阻碍其运动的空气阻力的作用，此力被称作空气阻力。它主要起因于两个分力的作用：形状阻力和外壳摩擦力。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          121,
+          671,
+          925,
+          830
+        ],
+        "page_idx": 0,
+        "text": "1）形状阻力：车辆的向前运动推压了在其前方的空气，然而空气不可能瞬时地迁移出该通路，于是其压强增大，导致高大气压力。此外，车辆后方的空气也不可能瞬时地充满因车辆向前运动所留下的空间，这就形成了一个低大气压力的区域。因此，车辆运动产生了两个对抗车辆运动的压力区，即在前方的推力（前方的高气压）和在后方的牵引力（后方的低气压），如图2-5所示，两者在车辆上的合力即为形状阻力。“形状阻力”称谓来自于该阻力完全取决于车身形状的缘故。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          122,
+          833,
+          925,
+          899
+        ],
+        "page_idx": 0,
+        "text": "2）外壳摩擦力：当远离车辆的空气保持静止时，则靠近车辆外壳的空气近乎以车速运动，两者之间的空气分子在宽速度范围下产生相对运动。两个空气分子之间的速度差异便产生了摩擦力，这就导致了空气阻力中的第二个分量。",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          167,
+          903,
+          927,
+          922
+        ],
+        "page_idx": 0,
+        "text": "空气阻力是车速V、车辆迎风正面的面积 $A _ { \\mathbf { f } \\gamma }$ 、车身形状和空气密度 $\\pmb { \\rho }$ 的函",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      }
+    ],
+    "markdown": "为计算在硬路面上的滚动阻力，已经提出了许多经验公式。例如，在混凝土路面上，轿车的滚动阻力系数可按下式计算：\n\n$$\nf_{\\mathrm{r}}=f_{0}+f_{\\mathrm{s}}\\left(\\frac{V}{100}\\right)^{2.5}\\tag{2-6}\n$$\n\n式中， $V$ 为车速 $( \\mathrm{km/h} ) ; f_0$ 和 $f _ { s }$ 取决于轮胎的充气压力[2]。\n\n在车辆性能计算中，足以认为滚动阻力系数是速度的线性函数。对混凝土路面上行驶的轿车，可应用如下适合于最一般充气压力范围的计算式[2]：\n\n$$\nf_{\\mathrm{r}} = 0.01\\left(1 + \\frac{V}{160}\\right)\\tag{2-7}\n$$\n\n上式以车速可直至128km/h的满意计算精度，给出了滚动阻力系数 $f _ { \\mathbf { r } }$ 的预计值。\n\n表 2-1 滚动阻力系数\n\n<table><tr><td>状况</td><td>滚动阻力系数</td></tr><tr><td>混凝土或沥青路面上的汽车轮胎</td><td>0.013</td></tr><tr><td>压实的沙砾路面上的汽车轮胎</td><td>0.02</td></tr><tr><td>沥青碎石路</td><td>0.025</td></tr><tr><td>未铺路面</td><td>0.05</td></tr><tr><td>田野</td><td>0.1~0.35</td></tr><tr><td>混凝土或沥青路面上的载货汽车轮胎</td><td>0.006~0.01</td></tr><tr><td>铁轨上的车轮</td><td>0.001~0.002</td></tr></table>\n\n# 2.2.2 空气阻力\n\n以特定速度运动的车辆将遇到阻碍其运动的空气阻力的作用，此力被称作空气阻力。它主要起因于两个分力的作用：形状阻力和外壳摩擦力。\n\n1）形状阻力：车辆的向前运动推压了在其前方的空气，然而空气不可能瞬时地迁移出该通路，于是其压强增大，导致高大气压力。此外，车辆后方的空气也不可能瞬时地充满因车辆向前运动所留下的空间，这就形成了一个低大气压力的区域。因此，车辆运动产生了两个对抗车辆运动的压力区，即在前方的推力（前方的高气压）和在后方的牵引力（后方的低气压），如图2-5所示，两者在车辆上的合力即为形状阻力。“形状阻力”称谓来自于该阻力完全取决于车身形状的缘故。\n\n2）外壳摩擦力：当远离车辆的空气保持静止时，则靠近车辆外壳的空气近乎以车速运动，两者之间的空气分子在宽速度范围下产生相对运动。两个空气分子之间的速度差异便产生了摩擦力，这就导致了空气阻力中的第二个分量。\n\n空气阻力是车速V、车辆迎风正面的面积 $A _ { \\mathbf { f } \\gamma }$ 、车身形状和空气密度 $\\pmb { \\rho }$ 的函"
+  },
+  {
+    "id": "ieee",
+    "label": "英文双栏",
+    "file": "IEEE_双栏论文.pdf",
+    "tag": "英文 · 双栏",
     "page": 1,
     "type": "PDF",
     "records": [
       {
-        "type": "text",
-        "text": "一条直线如何拟合数据",
-        "text_level": 1,
         "bbox": [
-          88,
-          95,
-          677,
-          147
-        ],
-        "page_idx": 0
-      },
-      {
-        "type": "text",
-        "text": "把观测点画在坐标纸上，往往能看出大致的变化趋势。要用一条直线描述这组数据，先要确定怎样衡量每个点偏离直线的程度。",
-        "bbox": [
-          84,
-          186,
-          893,
-          254
-        ],
-        "page_idx": 0
-      },
-      {
-        "type": "text",
-        "text": "从预测值到残差",
-        "text_level": 1,
-        "bbox": [
-          84,
-          289,
-          313,
-          321
-        ],
-        "page_idx": 0
-      },
-      {
-        "type": "text",
-        "text": "设直线的斜率为 a，截距为 b。对于横坐标 x，直线给出的预测值为",
-        "bbox": [
-          84,
-          343,
+          167,
+          73,
           831,
-          372
+          141
         ],
-        "page_idx": 0
-      },
-      {
-        "type": "equation",
-        "img_path": "images/94537d06faffb5c4902a513dada146b32d379020e3ae8bb35b095f2ba0b90593.png",
-        "text": "$$\nf ( x ) = a x + b\n$$",
-        "text_format": "latex",
-        "bbox": [
-          401,
-          403,
-          589,
-          435
-        ],
-        "page_idx": 0
-      },
-      {
-        "type": "text",
-        "text": "观测值与预测值之差称为残差。残差可以为正，也可以为负，直接相加时两者会互相抵消。",
-        "bbox": [
-          83,
-          466,
-          892,
-          534
-        ],
-        "page_idx": 0
-      },
-      {
-        "type": "text",
-        "text": "最小二乘法",
+        "page_idx": 0,
+        "text": "Real-time Temporal Stereo Matching using Iterative Adaptive Support Weights",
         "text_level": 1,
-        "bbox": [
-          83,
-          570,
-          252,
-          602
-        ],
-        "page_idx": 0
-      },
-      {
         "type": "text",
-        "text": "把每个残差平方后再相加，就得到一个非负的量。对于三个观测点，残差平方和可以写成",
-        "bbox": [
-          83,
-          623,
-          892,
-          691
-        ],
-        "page_idx": 0
+        "original_label": "doc_title",
+        "original_label_zh": "文档标题",
+        "processed_label_zh": "标题"
       },
       {
-        "type": "equation",
-        "img_path": "images/840900e8ada426207814225f5425c0296ffe24a76b0fd4dd8db00eddf0b19938.png",
-        "text": "$$\nS = (y_{1}-ax_{1}-b)^{2}+(y_{2}-ax_{2}-b)^{2}+(y_{3}-ax_{3}-b)^{2}\n$$",
-        "text_format": "latex",
         "bbox": [
-          132,
-          721,
-          866,
-          757
+          258,
+          161,
+          732,
+          194
         ],
-        "page_idx": 0
-      },
-      {
+        "page_idx": 0,
+        "text": "J˛edrzej Kowalczuk, Eric T. Psota, and Lance C. Pérez Department of Electrical Engineering, University of Nebraska-Lincoln",
         "type": "text",
-        "text": "改变斜率和截距，使平方和达到最小值，就找到了最小二乘意义下的拟合直线。",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
         "bbox": [
-          84,
-          790,
-          891,
-          858
+          358,
+          196,
+          636,
+          210
         ],
-        "page_idx": 0
+        "page_idx": 0,
+        "text": "[jkowalczuk2,epsota,lperez]@unl.edu",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          75,
+          239,
+          493,
+          391
+        ],
+        "page_idx": 0,
+        "text": "Abstract—Stereo matching algorithms are nearly always designed to find matches between a single pair of images. A method is presented that was specifically designed to operate on sequences of images. This method considers the cost of matching image points in both the spatial and temporal domain. To maintain real-time operation, a temporal cost aggregation method is used to evaluate the likelihood of matches that is invariant with respect to the number of prior images being considered. This method has been implemented on massively parallel GPU hardware, and the implementation ranks as one of the fastest and most accurate real-time stereo matching methods as measured by the Middlebury stereo performance benchmark.",
+        "type": "text",
+        "original_label": "abstract",
+        "original_label_zh": "摘要",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          217,
+          401,
+          351,
+          414
+        ],
+        "page_idx": 0,
+        "text": "I. INTRODUCTION",
+        "text_level": 1,
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
+      },
+      {
+        "bbox": [
+          73,
+          420,
+          494,
+          600
+        ],
+        "page_idx": 0,
+        "text": "Modern stereo matching algorithms achieve excellent results on static stereo images, as demonstrated by the Middlebury stereo performance benchmark [1], [2]. However, their application to stereo video sequences does not guarantee interframe consistency of matches extracted from subsequent stereo frame pairs. The lack of temporal consistency of matches between successive frames introduces spurious artifacts in the resulting disparity maps. The problem of obtaining temporally consistent sequences of disparity maps from video streams is known as the temporal stereo correspondence problem, yet the amount of research efforts oriented towards finding an effective solution to this problem is surprisingly small.",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          74,
+          601,
+          493,
+          722
+        ],
+        "page_idx": 0,
+        "text": "A method is proposed for real-time temporal stereo matching that efficiently propagates matching cost information between consecutive frames of a stereo video sequence. This method is invariant to the number of prior frames being considered, and can be easily incorporated into any local stereo method based on edge-aware filters. The iterative adaptive support matching algorithm presented in [3] serves as a foundation for the proposed method.",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          217,
+          731,
+          350,
+          745
+        ],
+        "page_idx": 0,
+        "text": "II. BACKGROUND",
+        "text_level": 1,
+        "type": "text",
+        "original_label": "paragraph_title",
+        "original_label_zh": "段落标题",
+        "processed_label_zh": "标题"
+      },
+      {
+        "bbox": [
+          73,
+          751,
+          494,
+          917
+        ],
+        "page_idx": 0,
+        "text": "Stereo matching is the process of identifying correspondences between pixels in stereo images obtained using a pair of synchronized cameras. These correspondences are conveniently represented using the notion of disparity, i.e. the positional offset between two matching pixels. It is assumed that the stereo images are rectified, such that matching pixels are confined within corresponding rows of the images and thus disparities are restricted to the horizontal dimension, as illustrated in Figure 1. For visualization purposes, disparities recovered for every pixel of a reference image are stored together in the form of an image, which is known as the",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          504,
+          238,
+          922,
+          298
+        ],
+        "page_idx": 0,
+        "text": "disparity map. Note that individual disparities can be converted to actual depths if the geometry of the camera setup is known, i.e., the stereo configuration of cameras has been pre-calibrated.",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          510,
+          307,
+          913,
+          442
+        ],
+        "image_caption": [],
+        "image_footnote": [],
+        "img_path": "/examples/ieee-fig-1.webp",
+        "page_idx": 0,
+        "type": "image",
+        "original_label": "image",
+        "original_label_zh": "图片",
+        "processed_label_zh": "图片"
+      },
+      {
+        "bbox": [
+          504,
+          452,
+          921,
+          511
+        ],
+        "page_idx": 0,
+        "text": "Figure 1: Geometry of two horizontally aligned views where p denotes a pixel in the reference frame, ¯p denotes its matching pixel in the target frame, and $d _ { p }$ denotes the disparity between them along the horizontal dimension.",
+        "type": "text",
+        "original_label": "figure_title",
+        "original_label_zh": "图表标题",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          502,
+          539,
+          922,
+          675
+        ],
+        "page_idx": 0,
+        "text": "In their excellent taxonomy paper [1], Scharstein and Szeliski classify stereo algorithms as local or global methods. Global methods, which offer outstanding accuracy, are typically derived from an energy minimization framework that allows for explicit integration of disparity smoothness constraints and thus is capable of regularizing the solution in weakly textured areas. The minimization, however, is often achieved using iterative methods or graph cuts, which do not lend themselves well to parallel implementation.",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          502,
+          675,
+          923,
+          841
+        ],
+        "page_idx": 0,
+        "text": "In contrast, local methods, which are typically built upon the Winner-Takes-All (WTA) framework, have the property of computational regularity and are thus suitable for implementation on parallel graphics hardware. Within the WTA framework, local stereo algorithms consider a range of disparity hypotheses and compute a volume of pixel-wise dissimilarity metrics between the reference image and the matched image at every considered disparity value. Final disparities are chosen from the cost volume by traversing through its values and selecting the disparities associated with minimum matching costs for every pixel of the reference image.",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
+      },
+      {
+        "bbox": [
+          502,
+          842,
+          922,
+          917
+        ],
+        "page_idx": 0,
+        "text": "Disparity maps obtained using this simple strategy are often too noisy to be considered useable. To reduce the effects of noise and enforce spatial consistency of matches, local stereo algorithms consider arbitrarily shaped and sized support windows centered at each pixel of the reference image, and",
+        "type": "text",
+        "original_label": "text",
+        "original_label_zh": "正文",
+        "processed_label_zh": "正文"
       }
     ],
-    "markdown": "# 一条直线如何拟合数据\n\n把观测点画在坐标纸上，往往能看出大致的变化趋势。要用一条直线描述这组数据，先要确定怎样衡量每个点偏离直线的程度。\n\n# 从预测值到残差\n\n设直线的斜率为 a，截距为 b。对于横坐标 x，直线给出的预测值为\n\n$$\nf ( x ) = a x + b\n$$\n\n观测值与预测值之差称为残差。残差可以为正，也可以为负，直接相加时两者会互相抵消。\n\n# 最小二乘法\n\n把每个残差平方后再相加，就得到一个非负的量。对于三个观测点，残差平方和可以写成\n\n$$\nS = (y_{1}-ax_{1}-b)^{2}+(y_{2}-ax_{2}-b)^{2}+(y_{3}-ax_{3}-b)^{2}\n$$\n\n改变斜率和截距，使平方和达到最小值，就找到了最小二乘意义下的拟合直线。"
+    "markdown": "# Real-time Temporal Stereo Matching using Iterative Adaptive Support Weights\n\nJ˛edrzej Kowalczuk, Eric T. Psota, and Lance C. Pérez Department of Electrical Engineering, University of Nebraska-Lincoln\n\n[jkowalczuk2,epsota,lperez]@unl.edu\n\nAbstract—Stereo matching algorithms are nearly always designed to find matches between a single pair of images. A method is presented that was specifically designed to operate on sequences of images. This method considers the cost of matching image points in both the spatial and temporal domain. To maintain real-time operation, a temporal cost aggregation method is used to evaluate the likelihood of matches that is invariant with respect to the number of prior images being considered. This method has been implemented on massively parallel GPU hardware, and the implementation ranks as one of the fastest and most accurate real-time stereo matching methods as measured by the Middlebury stereo performance benchmark.\n\n# I. INTRODUCTION\n\nModern stereo matching algorithms achieve excellent results on static stereo images, as demonstrated by the Middlebury stereo performance benchmark [1], [2]. However, their application to stereo video sequences does not guarantee interframe consistency of matches extracted from subsequent stereo frame pairs. The lack of temporal consistency of matches between successive frames introduces spurious artifacts in the resulting disparity maps. The problem of obtaining temporally consistent sequences of disparity maps from video streams is known as the temporal stereo correspondence problem, yet the amount of research efforts oriented towards finding an effective solution to this problem is surprisingly small.\n\nA method is proposed for real-time temporal stereo matching that efficiently propagates matching cost information between consecutive frames of a stereo video sequence. This method is invariant to the number of prior frames being considered, and can be easily incorporated into any local stereo method based on edge-aware filters. The iterative adaptive support matching algorithm presented in [3] serves as a foundation for the proposed method.\n\n# II. BACKGROUND\n\nStereo matching is the process of identifying correspondences between pixels in stereo images obtained using a pair of synchronized cameras. These correspondences are conveniently represented using the notion of disparity, i.e. the positional offset between two matching pixels. It is assumed that the stereo images are rectified, such that matching pixels are confined within corresponding rows of the images and thus disparities are restricted to the horizontal dimension, as illustrated in Figure 1. For visualization purposes, disparities recovered for every pixel of a reference image are stored together in the form of an image, which is known as the\n\ndisparity map. Note that individual disparities can be converted to actual depths if the geometry of the camera setup is known, i.e., the stereo configuration of cameras has been pre-calibrated.\n\n![](/examples/ieee-fig-1.webp)\n\nFigure 1: Geometry of two horizontally aligned views where p denotes a pixel in the reference frame, ¯p denotes its matching pixel in the target frame, and $d _ { p }$ denotes the disparity between them along the horizontal dimension.\n\nIn their excellent taxonomy paper [1], Scharstein and Szeliski classify stereo algorithms as local or global methods. Global methods, which offer outstanding accuracy, are typically derived from an energy minimization framework that allows for explicit integration of disparity smoothness constraints and thus is capable of regularizing the solution in weakly textured areas. The minimization, however, is often achieved using iterative methods or graph cuts, which do not lend themselves well to parallel implementation.\n\nIn contrast, local methods, which are typically built upon the Winner-Takes-All (WTA) framework, have the property of computational regularity and are thus suitable for implementation on parallel graphics hardware. Within the WTA framework, local stereo algorithms consider a range of disparity hypotheses and compute a volume of pixel-wise dissimilarity metrics between the reference image and the matched image at every considered disparity value. Final disparities are chosen from the cost volume by traversing through its values and selecting the disparities associated with minimum matching costs for every pixel of the reference image.\n\nDisparity maps obtained using this simple strategy are often too noisy to be considered useable. To reduce the effects of noise and enforce spatial consistency of matches, local stereo algorithms consider arbitrarily shaped and sized support windows centered at each pixel of the reference image, and"
   }
 ]

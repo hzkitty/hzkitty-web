@@ -1,9 +1,18 @@
+import { confirmModels } from "./consent";
 import type { Report } from "./types";
+let idleLayout: Worker | undefined;
+// The staged SDK is loaded dynamically and has no site-side declarations.
+let engine: any;
+let engineGpu: string | undefined;
+const analyzers = new Map<string, any>();
 function runLayout(file: File, signal: AbortSignal, report: Report) {
   return new Promise((resolve, reject) => {
-    const worker = new Worker("/assets/layout-worker.js", { type: "module" });
+    const worker = idleLayout ?? new Worker("/assets/layout-worker.js", { type: "module" });
+    idleLayout = undefined;
     function finish(error: unknown, data?: unknown) {
-      worker.terminate();
+      worker.onmessage = worker.onerror = worker.onmessageerror = null;
+      if (error || idleLayout) worker.terminate();
+      else idleLayout = worker;
       signal.removeEventListener("abort", abort);
       if (error) reject(error);
       else resolve(data);
@@ -26,36 +35,64 @@ async function infer(
   key: string,
   signal: AbortSignal,
   onProgress: Report,
+  tableTokens?: { text: string; bbox: number[] }[],
+  lane = 0,
+  cpuOnly = false,
 ) {
   signal.throwIfAborted();
-  if (key === "layout") return runLayout(file, signal, onProgress);
-  const sdk = await import(/* @vite-ignore */ String("/sdk/index.js"));
+  // Only a successful formula inference guarantees this single-model
+  // worker can serve another crop without loading additional weights.
+  const resident = analyzers.get(key + lane);
+  const useGpu = !cpuOnly && (document.querySelector<HTMLInputElement>("#accelerate")?.checked ?? true) && !!navigator.gpu;
+  const ready = key === "formula" && resident?.ready && !!resident.webgpu === useGpu;
+  if (!ready && !(await confirmModels(key, signal)))
+    throw new DOMException("已取消下载", "AbortError");
   signal.throwIfAborted();
-  let state = recognizers.get(signal);
-  if (!state) {
-    state = {};
-    recognizers.set(signal, state);
-    signal.addEventListener("abort", () => releaseRecognizers(signal), {
-      once: true,
-    });
-  }
+  if (key === "layout") return runLayout(file, signal, onProgress);
+  const sdk = await import(
+    /* @vite-ignore */ new URL("/sdk/index.js", location.origin).href
+  );
+  signal.throwIfAborted();
+  const { gpuWasmUrl } = await import(
+    /* @vite-ignore */ new URL("/sdk/models.js", location.origin).href
+  );
+  signal.throwIfAborted();
+  const webgpu = useGpu ? gpuWasmUrl : undefined;
   if (key === "ocr") {
-    state.engine ??= sdk.createEngine();
-    return (await state.engine.parse(file, { signal, onProgress })).middle_json
+    if (engineGpu !== webgpu) {
+      engine?.dispose();
+      engine = undefined;
+      engineGpu = webgpu;
+    }
+    engine ??= sdk.createEngine({
+      webgpu,
+      modelBaseUrl: location.origin + "/models/",
+    });
+    return (await engine.parse(file, { signal, onProgress })).middle_json
       .lines;
   }
-  state.extras ??= sdk.createImageAnalyzer();
-  return state.extras.analyzeImage(file, key, {
-    signal,
-    onProgress,
-  });
+  // Each analyzer retains one session. Keep formula and table weights warm
+  // when a document alternates between region types.
+  const slot = key + lane;
+  let entry = analyzers.get(slot);
+  if (!entry || entry.webgpu !== webgpu) {
+    entry?.analyzer.dispose();
+    entry = { webgpu, analyzer: sdk.createImageAnalyzer({ webgpu }) };
+    analyzers.set(slot, entry);
+  }
+  entry.ready = false;
+  const result = await entry.analyzer.analyzeImage(file, key, { signal, onProgress, tableTokens });
+  entry.ready = true;
+  return result;
 }
-const recognizers = new WeakMap();
-function releaseRecognizers(signal: AbortSignal) {
-  const state = recognizers.get(signal);
-  state?.extras?.dispose();
-  state?.engine?.dispose();
-  recognizers.delete(signal);
+function releaseRecognizers() {
+  idleLayout?.terminate();
+  idleLayout = undefined;
+  for (const { analyzer } of analyzers.values()) analyzer.dispose();
+  analyzers.clear();
+  engine?.dispose();
+  engine = undefined;
 }
+window.addEventListener("pagehide", releaseRecognizers);
 
 export { infer, releaseRecognizers };

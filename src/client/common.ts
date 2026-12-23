@@ -1,3 +1,4 @@
+import "./language";
 import { icons } from "./icons";
 import { $ } from "./dom";
 $(".menu").onclick = () =>

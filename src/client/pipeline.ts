@@ -6,9 +6,9 @@ import type {
   Recognition,
   RangeInfo,
 } from "./types";
+import { canShareFormula, confirmModels, isCached } from "./consent";
 import { $ } from "./dom";
 import { modelSpecs } from "./modelSpecs";
-import { releaseRecognizers } from "./inference";
 import { recognize, pngFile } from "./recognition";
 export function pageRange(pdf: boolean) {
   const input = $("#range").value.trim();
@@ -18,14 +18,38 @@ export function pageRange(pdf: boolean) {
     throw Error("请输入页码或连续范围，例如 1-3");
   return { first: Number(match[1]) - 1, last: Number(match[2] || match[1]) };
 }
-// Bound the GPU session lifetime to one idle worker in this tab.
-let idleGpu: Worker | undefined, idleTimer: ReturnType<typeof setTimeout>;
-function dropGpu() {
-  clearTimeout(idleTimer);
-  idleGpu?.terminate();
-  idleGpu = undefined;
+// Each lane owns its PDF runtime and model sessions for this page.
+let idleWorkers: Worker[] = [];
+let idleAccelerate: boolean | undefined;
+// A successful single GPU worker already owns the validated layout model.
+// A different backend or any new worker still needs the download check.
+let residentGpu = false;
+export function hasLayoutSession() {
+  return residentGpu && idleWorkers.length === 1 && $("#accelerate").checked;
 }
-window.addEventListener("pagehide", dropGpu);
+export async function prewarmLayout() {
+  if (idleWorkers.length || !$("#accelerate")?.checked || !navigator.gpu) return;
+  if (!(await isCached("layout"))) return;
+  if (idleWorkers.length || !$("#accelerate")?.checked) return;
+  const worker = new Worker("/assets/document-worker.js", { type: "module" });
+  idleAccelerate = true;
+  idleWorkers.push(worker);
+  worker.onmessage = ({ data }) => {
+    if (data.prewarmed) residentGpu = true;
+  };
+  worker.onerror = () => {
+    const i = idleWorkers.indexOf(worker);
+    if (i >= 0) idleWorkers.splice(i, 1);
+    worker.terminate();
+  };
+  worker.postMessage({ prewarm: true, accelerate: true });
+}
+function dropWorkers() {
+  residentGpu = false;
+  for (const worker of idleWorkers) worker.terminate();
+  idleWorkers = [];
+}
+window.addEventListener("pagehide", dropWorkers);
 export async function documentPages(
   file: File,
   signal: AbortSignal,
@@ -57,27 +81,27 @@ export async function documentPages(
   }
   signal.throwIfAborted();
   const pages: Page[] = [];
+  let documentResult: Pick<ParsedDoc, "middle_json" | "content_list_json" | "markdown"> | undefined;
   const parallel =
     pdf &&
     (navigator.deviceMemory ?? 0) >= 8 &&
     navigator.hardwareConcurrency >= 8;
   const accelerate = $("#accelerate").checked;
-  let reusable: Worker | undefined;
+  if (accelerate !== idleAccelerate) dropWorkers();
   const workers: Worker[] = [],
     sources = new Map(),
     pending = new Map();
   let backend = "";
   let totalBytes = 0,
     next = range.first,
+    expectedEnd = 0,
     remaining = 1,
     enrich = Promise.resolve();
   try {
     await new Promise<void>((resolve, reject) => {
       signal.onabort = () => reject(signal.reason);
       function launch(lane: number) {
-        const previous = !lane && accelerate ? idleGpu : undefined;
-        if (previous) idleGpu = undefined;
-        dropGpu();
+        const previous = idleWorkers.shift();
         const worker =
           previous ??
           new Worker("/assets/document-worker.js", {
@@ -86,12 +110,24 @@ export async function documentPages(
         workers.push(worker);
         worker.onerror = (e) => reject(Error(e.message || "文档引擎加载失败"));
         worker.onmessage = ({ data }) => {
-          if (signal.aborted) return;
+          if (signal.aborted || data.prewarmed !== undefined) return;
           if (data.error) return reject(Error(data.error));
-          if (data.tasks) {
+          if (data.ocrRequest) {
+            confirmModels("ocr", signal)
+              .then((ok) => {
+                if (ok) data.ocrRequest.postMessage(true);
+                else reject(new DOMException("已取消下载", "AbortError"));
+                data.ocrRequest.close();
+              })
+              .catch(reject);
+          } else if (data.tasks) {
             enrich = enrich.then(() => recognizeRegions(data));
             enrich.catch(reject);
+          } else if (data.document) {
+            documentResult = data.document;
+            resolve();
           } else if (data.lanes) {
+            expectedEnd = data.end;
             prepare(data);
             remaining = data.lanes;
             if (remaining === 2) launch(1);
@@ -103,8 +139,20 @@ export async function documentPages(
             sources.set(index, source);
             preview(index, source);
           } else if (data.done) {
-            if (data.keepGpu) reusable = worker;
-            if (!--remaining) enrich.then(resolve, reject);
+            if (!--remaining) {
+              enrich.then(() => {
+                signal.throwIfAborted();
+                if (!pdf) return resolve();
+                if (pending.size || next !== expectedEnd || !pages.length)
+                  throw Error("页面解析不完整");
+                const finish = pages.map(({ doc, index }) => {
+                  if (doc.middle_json.length !== 1 || doc.middle_json[0].page_idx !== index)
+                    throw Error("页面编号不匹配");
+                  return doc.middle_json[0];
+                });
+                workers[0].postMessage({ finish, first: range.first, last: expectedEnd });
+              }).catch(reject);
+            }
           } else if (data.progress) report(data.progress);
           else if (data.pageNumber)
             status(
@@ -113,6 +161,8 @@ export async function documentPages(
           else if (data.page) {
             backend =
               " · " + data.page.backend + (workers.length > 1 ? " · 双路" : "");
+            if (pdf && (data.page.index < next || data.page.index >= expectedEnd || pending.has(data.page.index)))
+              return reject(Error("页面重复或超出范围"));
             pending.set(data.page.index, data.page);
             while (pending.has(next)) {
               const page = pending.get(next);
@@ -139,39 +189,45 @@ export async function documentPages(
           accelerate,
           settings,
           lane,
+          workerCount: lane ? remaining : undefined,
         });
       }
       launch(0);
     });
-    if (reusable && !signal.aborted && !document.hidden) {
-      reusable.onmessage = reusable.onerror = null;
-      idleGpu = reusable;
-      idleTimer = setTimeout(dropGpu, 45000);
+    signal.throwIfAborted();
+    if (!pages.length || pending.size) throw Error("页面解析不完整");
+    dropWorkers();
+    idleAccelerate = accelerate;
+    residentGpu = accelerate && workers.length === 1 && pages.every(p => p.timings.webgpuRun != null);
+    for (const worker of workers) {
+      worker.onmessage = worker.onerror = null;
+      idleWorkers.push(worker);
     }
   } finally {
-    releaseRecognizers(signal);
-    workers.forEach((w) => {
-      if (w !== idleGpu) w.terminate();
-    });
+    for (const worker of workers) {
+      if (!idleWorkers.includes(worker)) worker.terminate();
+    }
     signal.onabort = null;
   }
-  if (!pages.length || pending.size) throw Error("页面解析不完整");
-  return pages;
+  return documentResult;
   async function recognizeRegions({
+    layoutBusy,
     tasks,
     assets,
     port,
     index,
-    width,
-    height,
-    words,
-    lines,
   }: RegionRequest) {
-    const formulas = [],
-      regions: Record<number, string> = {},
-      diagnostics = [],
+    const providers = new Set<string>();
+    const diagnostics = [],
       recognized = [];
-    for (const { id, kind, bbox, order } of tasks) {
+    // Use independent sessions only for long formula runs on large devices.
+    // Each worker owns its WASM thread pool. Commit results in source order.
+    // Do not start two downloads when this is the first visit.
+    const pair = !accelerate && parallel && navigator.hardwareConcurrency >= 16 &&
+      (navigator.deviceMemory ?? 0) >= 16 &&
+      tasks.filter(task => task.kind === "formula").length >= 4 &&
+      await confirmModels("formula", signal) && canShareFormula(signal);
+    async function run({ id, kind, order, tokens }: RegionRequest["tasks"][number], lane: number) {
       signal.throwIfAborted();
       status("第 " + (index + 1) + " 页 · " + modelSpecs[kind][0]);
       try {
@@ -182,37 +238,44 @@ export async function documentPages(
           file,
           kind,
           signal,
-          report,
-          kind === "table" && (words || lines)
-            ? {
-                words,
-                lines,
-                width,
-                height,
-                bbox: bbox.map((n, i) => (n * 1000) / (i % 2 ? height : width)),
-              }
-            : undefined,
+          event => {
+            if (event.provider && event.stage === "inference")
+              providers.add(kind + " " + event.provider);
+            report(event);
+          },
+          kind === "table" ? { tokens } : undefined,
+          lane,
+          kind === "formula" && layoutBusy,
         );
-        const text =
-          kind === "table"
-            ? value.html
-            : kind === "seal"
-              ? value
-                  .map((r: { text: string }) => r.text)
-                  .filter(Boolean)
-                  .join(" ")
-              : value.join(" ");
-        if (!text) throw Error("未返回可用内容");
-        if (kind === "formula") formulas.push(text);
-        else regions[order] = text;
-        recognized.push({ order, kind, value });
+        return { order, kind, value };
       } catch (error) {
         signal.throwIfAborted();
-        diagnostics.push(kind + " · " + (error as Error).message);
-        if (kind === "formula") formulas.push(null);
+        const { message, name, code } = error as Error & { code?: string };
+        if (name === "AbortError" || ["invalid_input", "resource_limit", "download_failed", "integrity_failed"].includes(code ?? ""))
+          return { kind, fatal: { message, name, code } };
+        return { kind, order, error: message };
       }
     }
-    port.postMessage({ formulas, regions, recognized, diagnostics });
+    for (let i = 0; i < tasks.length;) {
+      const width = pair && tasks[i].kind === "formula" && tasks[i + 1]?.kind === "formula" ? 2 : 1;
+      const batch = tasks.slice(i, i + width);
+      i += width;
+      for (const result of await Promise.all(batch.map(run))) {
+        const { kind } = result;
+        if ("fatal" in result) {
+          port.postMessage({ error: result.fatal });
+          port.close();
+          return;
+        }
+        if ("error" in result) {
+          recognized.push({ order: result.order, kind, value: null });
+          diagnostics.push(kind + " · " + result.error);
+          continue;
+        }
+        recognized.push(result);
+      }
+    }
+    port.postMessage({ recognized, diagnostics, providers: [...providers] });
     port.close();
   }
   function complete(page: Page) {

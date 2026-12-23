@@ -30,12 +30,12 @@ export default function BenchNav({ models }: { models: boolean }) {
         </a>
       </div>
       <div className="bench-tools">
-        <span className="privacy">
+        <span className="privacy" title="所有解析均在本地浏览器完成，文件绝不上传服务器">
           <Icon
             path="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"
-            size={17}
+            size={16}
           />
-          本地处理
+          本地计算 · 零上传
         </span>
         <button id="help" aria-label="使用帮助">
           <Icon

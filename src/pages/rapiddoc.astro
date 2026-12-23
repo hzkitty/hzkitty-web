@@ -3,7 +3,7 @@ import Demo from "../components/Demo.astro";
 import Install from "../components/Install.astro";
 import rows from "../components/bench.json";
 import Site from "../layouts/Site.astro";
-import {repo} from "../client/icons";
+import { repo } from "../client/icons";
 ---
 <Site title="RapidDoc · 安装与评测" page="project" styles={["base","folio"]}>
   <main class="wrap">
@@ -12,12 +12,19 @@ import {repo} from "../client/icons";
         <p class="byline">RapidAI / Apache-2.0</p>
         <h1>Rapid<span>Doc</span></h1>
         <p>将 PDF、扫描件和 Office 文件转成 Markdown，保留标题、表格和公式，方便校对或导入知识库。</p>
-        <div class="actions"><a class="btn" href="/playground/">在线解析 →</a><a href="/models/">单模型体验</a><a href="#quickstart">安装 SDK ↓</a><a href="#benchmarks">评测 ↓</a></div>
+        <div class="actions">
+          <a class="btn" href="/playground/">在线解析 →</a>
+          <a class="btn-ghost" href="/models/">单模型体验</a>
+          <span class="action-sep" aria-hidden="true"></span>
+          <a class="action-link" href="#quickstart">安装 SDK ↓</a>
+          <a class="action-link" href="#benchmarks">评测 ↓</a>
+        </div>
       </div>
       <dl>
         <dt>原生读取 Office</dt><dd>直接解析 Word、Excel 和 PowerPoint，无需安装 LibreOffice 或下载 OCR 模型。</dd>
-        <dt>保留文档结构</dt><dd>按版面整理多栏文字，将表格转为 HTML、公式转为 LaTeX，保留区域坐标。</dd>
-        <dt>浏览器本地运行</dt><dd>在线体验使用 WebAssembly。文件留在设备上，识别模型经确认后按需下载。</dd>
+        <dt>保留文档结构</dt><dd>按版面还原多栏阅读顺序，表格输出 HTML、公式输出 LaTeX，保留区域坐标。</dd>
+        <dt>多语言安装包</dt><dd>提供 Python、Rust、Node.js、Java 和 Go 绑定，共用同一套底层 Rust 解析引擎。</dd>
+        <dt>浏览器本地运行</dt><dd>文件留在本机、零上传；支持 WebGPU FP16 加速与离线缓存，自动兼容回退 CPU。</dd>
       </dl>
     </section>
     <Demo />
@@ -30,7 +37,7 @@ import {repo} from "../client/icons";
           <thead><tr>{["模型","方法","参数量","Overall ↑","Text Edit ↓","Formula CDM ↑","Table TEDS ↑","TEDS-S ↑","Read Order Edit ↓"].map(h=><th scope="col">{h}</th>)}</tr></thead>
           <tbody>{rows.map(row=><tr class:list={{ours:row[0]==="RapidDoc"}}>
             <th scope="row">{row[0]}</th>
-            {row.slice(1).map((v,i)=><td>{i===2?<span class="overall" style={"--score:"+v+"%"}>{v}</span>:v}</td>)}
+            {row.slice(1).map((v,i)=><td>{i===0?<span class="method-pill">{v}</span>:i===2?<span class="overall"><span class="track"><span style={"width:"+v+"%"}></span></span><span class="score-num">{v}</span></span>:v}</td>)}
           </tr>)}</tbody>
         </table>
       </div>

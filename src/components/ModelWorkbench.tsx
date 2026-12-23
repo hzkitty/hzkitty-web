@@ -46,7 +46,12 @@ export default function ModelWorkbench() {
         <section className="viewer">
           <div className="toolbar">
             <button id="choose">打开图片</button>
-            <input hidden type="file" id="file" accept="image/png,image/jpeg" />
+            <input
+              hidden
+              type="file"
+              id="file"
+              accept="image/png,image/jpeg,image/webp,image/bmp,image/gif,image/avif"
+            />
             <button id="sample">使用示例</button>
             <strong id="filename"></strong>
             <div className="zoom">
@@ -131,7 +136,12 @@ export default function ModelWorkbench() {
                 title="复制"
                 data-icon="copy"
               ></button>
-              <button id="save">下载</button>
+              <button
+                id="save"
+                data-icon="download"
+                aria-label="下载"
+                title="下载结果"
+              ></button>
             </div>
           </div>
           <div id="result"></div>

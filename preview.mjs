@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { createReadStream, statSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname } from "node:path";
-import { routes } from "./scripts/resources.mjs";
+import { routes, sdkRoot } from "./scripts/resources.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 // Only the standalone HTML prototype uses local weights.
 const repo = resolve(process.env.RAPIDDOC_ROOT || resolve(root, "../RapidDoc"));
@@ -23,7 +23,7 @@ for (const filename of [
     "/models/" + filename,
     resolve(
       process.env.RAPIDDOC_EXTRA_MODELS ||
-        resolve(repo, "bindings/wasm/target/models"),
+        resolve(sdkRoot, "target/models"),
       filename,
     ),
   );

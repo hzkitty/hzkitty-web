@@ -283,9 +283,79 @@ dialog pre {
   }
 }
 
-dialog.model-consent{width:min(440px,92%);background:white;color:#15243a;border:0;border-radius:12px;padding:26px}
-.model-consent h2{font-size:21px}
-.model-consent p{font-size:15px;line-height:1.65;margin:14px 0}
-.model-consent form>div{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
-.model-consent form button{float:none;font-size:15px;padding:13px 18px;border-radius:7px;background:#edf1f7;color:#18293d}
-.model-consent form button:last-child{background:#214fd4;color:white}
+dialog.model-consent {
+  width: min(440px, 92%);
+  background: white;
+  color: #15243a;
+  border: 0;
+  border-radius: 12px;
+  padding: 26px;
+}
+.model-consent h2 {
+  font-size: 21px;
+}
+.model-consent p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 14px 0;
+}
+.model-consent form > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.model-consent form button {
+  float: none;
+  font-size: 15px;
+  padding: 13px 18px;
+  border-radius: 7px;
+  background: #edf1f7;
+  color: #18293d;
+}
+.model-consent form button:last-child {
+  background: #214fd4;
+  color: white;
+}
+header nav a {
+  font-size: 18px;
+  font-weight: 550;
+}
+#language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  header .links {
+    gap: 12px;
+  }
+  header nav a {
+    font-size: 17px;
+  }
+  #language {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 400px) {
+  #language svg {
+    display: none;
+  }
+  header .links {
+    gap: 10px;
+  }
+}
+@media (max-width: 355px) {
+  header .links .github {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    border: none;
+  }
+}

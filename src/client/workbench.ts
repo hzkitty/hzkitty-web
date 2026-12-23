@@ -4,15 +4,28 @@ import type { Progress, ParsedDoc, Page, RangeInfo } from "./types";
 import type { Example } from "./documents";
 interface Item {
   id?: string;
+  historyId?: string;
   file: string;
   input?: File;
   pages?: Page[] | null;
+  pageBlobs?: Map<number, Blob>;
+  documentResult?: Pick<ParsedDoc, "middle_json" | "content_list_json" | "markdown">;
   position?: number;
   first?: number;
   doc?: ParsedDoc;
   hosts?: HTMLElement[];
   lanes?: number;
   fallback?: boolean;
+  savedStatus?: string;
+  savedTimingHeader?: string;
+  savedTimingBody?: string;
+}
+interface RecentEntry {
+  historyId: string;
+  file: string;
+  ext: string;
+  meta: string;
+  item: Item;
 }
 interface Viewer {
   destroy(): void;
@@ -24,7 +37,7 @@ interface Engine {
   dispose(): void;
   parse(file: File, options: object): Promise<ParsedDoc>;
 }
-import { pageRange, documentPages } from "./pipeline";
+import { pageRange, documentPages, hasLayoutSession, prewarmLayout } from "./pipeline";
 import { $, dialog } from "./dom";
 import { svg } from "./icons";
 import { vector, typeset, cleanFragment } from "./visual";
@@ -51,7 +64,7 @@ async function officeSource(item: Item) {
   paper.classList.add("office");
   try {
     const { mount } = await import(
-      /* @vite-ignore */ String("/assets/office.js")
+      /* @vite-ignore */ new URL("/assets/office.js", location.origin).href
     );
     if (active !== item) return;
     const host = document.createElement("div");
@@ -72,6 +85,33 @@ async function officeSource(item: Item) {
   } catch {
     fallback();
   }
+}
+const CAT_LABELS: Record<string, string> = {
+  title: "标题",
+  text: "正文",
+  table: "表格",
+  equation: "公式",
+  image: "图片",
+  seal: "印章",
+  discarded: "页眉页脚",
+};
+function blockCategory(block: {
+  type?: string | null;
+  text_level?: number | null;
+  original_label?: string | null;
+  recognitionType?: string | null;
+}): string {
+  const lbl = String(block.original_label || "").toLowerCase();
+  const rec = String(block.recognitionType || "").toLowerCase();
+  const typ = String(block.type || "").toLowerCase();
+  if (typ === "discarded" || lbl === "header" || lbl === "footer" || lbl === "page_number" || lbl === "number")
+    return "discarded";
+  if (typ === "table" || rec === "table" || lbl === "table") return "table";
+  if (typ === "equation" || rec === "formula" || lbl.includes("formula")) return "equation";
+  if (typ === "seal" || rec === "seal" || lbl.includes("seal")) return "seal";
+  if (typ === "image" || lbl === "image" || lbl === "chart" || lbl === "figure") return "image";
+  if (block.text_level || lbl.includes("title")) return "title";
+  return "text";
 }
 function drawDocument(page: Page, area: HTMLElement) {
   const svg = vector("svg", {
@@ -95,11 +135,13 @@ function drawDocument(page: Page, area: HTMLElement) {
         [x, b],
       ].join(" "),
     });
+    const cat = blockCategory(block);
     const label = block.processed_label_zh;
     polygon.dataset.label = String(block.original_label_zh || label);
     const key = page.index + "-" + i;
     polygon.dataset.kind =
       block.recognitionType || block.type || block.original_label || "";
+    polygon.dataset.cat = cat;
     lineLink(polygon, key, "box");
     svg.append(polygon);
     if (block.original_label === "formula_number" && !block.type) return;
@@ -108,7 +150,7 @@ function drawDocument(page: Page, area: HTMLElement) {
       (el, j) =>
         j >= start &&
         (block.type === "table" && block.recognition
-          ? el.matches("table")
+          ? el.matches("table, .table-wrap")
           : block.img_path && !block.recognition
             ? el.querySelector("img")
             : needle && el.textContent.replace(/\s/g, "").includes(needle)),
@@ -117,6 +159,9 @@ function drawDocument(page: Page, area: HTMLElement) {
     if (elements[pos]) {
       elements[pos].dataset.label =
         block.type === "discarded" ? block.type : label;
+      elements[pos].dataset.cat = cat;
+      if (elements[pos].querySelector("math"))
+        elements[pos].dataset.hasMath = "true";
       lineLink(elements[pos], key, "text");
       start = pos + 1;
     }
@@ -143,6 +188,7 @@ function drawDocument(page: Page, area: HTMLElement) {
     });
     polygon.dataset.label = String(region.original_label_zh);
     polygon.dataset.kind = String(region.original_label);
+    polygon.dataset.cat = "equation";
     lineLink(polygon, page.index + "-math-" + region.order, "box");
     svg.append(polygon);
   }
@@ -167,7 +213,46 @@ const glyphs: Record<string, string> = {
 document
   .querySelectorAll<HTMLElement>("[data-glyph]")
   .forEach((el) => (el.innerHTML = svg(glyphs[el.dataset.glyph!], 18)));
+let timingDetails = "";
+function setTimingDetails(header: string, body: string) {
+  timingDetails = body ? header + "\n" + body : "";
+  $("#state").title = body;
+  $("#state").dataset.details = timingDetails ? "true" : "false";
+  $("#timing-btn").hidden = !timingDetails;
+}
+function showTimingDetails() {
+  if (!timingDetails) return;
+  dialog.className = "timing-dialog";
+  dialog.replaceChildren();
+  const close = document.createElement("button");
+  close.textContent = "×";
+  close.ariaLabel = "关闭";
+  close.onclick = () => dialog.close();
+  const h2 = document.createElement("h2");
+  h2.textContent = "解析耗时明细";
+  const pre = document.createElement("pre");
+  pre.textContent = timingDetails;
+  const actions = document.createElement("div");
+  actions.className = "timing-actions";
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.textContent = "复制明细";
+  copyBtn.onclick = () => copyText(timingDetails, copyBtn);
+  const okBtn = document.createElement("button");
+  okBtn.type = "button";
+  okBtn.textContent = "关闭";
+  okBtn.onclick = () => dialog.close();
+  actions.append(copyBtn, okBtn);
+  dialog.append(close, h2, pre, actions);
+  dialog.onclose = () => { dialog.className = ""; };
+  dialog.showModal();
+}
+$("#timing-btn").onclick = showTimingDetails;
+$("#state").onclick = () => {
+  if (timingDetails) showTimingDetails();
+};
 function message(title: string, info: string, code?: string) {
+  dialog.className = "";
   dialog.replaceChildren();
   const close = document.createElement("button");
   close.textContent = "×";
@@ -189,8 +274,8 @@ function message(title: string, info: string, code?: string) {
 function guide() {
   message(
     "使用帮助",
-    "示例展示 RapidDoc 的整页解析结果。可切换 Markdown、阅读预览和 JSON，下载当前结果。" +
-      "打开一份 PDF、Word、Excel、PPT、PNG 或 JPEG，在浏览器内解析。PDF 或图片会加载版面模型，按需启用表格、独立公式和印章识别。PDF 可指定页码。Ctrl + 滚轮或双指缩放。Office 左侧按原文件渲染。下载 ZIP 可保留图片附件。",
+    "示例展示 RapidDoc 的整页解析结果。可切换预览、Markdown 和 JSON，按表格/公式/图片筛选，或下载当前结果。" +
+      "打开 PDF、Word（DOC/DOCX）、Excel（XLS/XLSX）、PowerPoint（PPT/PPTX）或常见图片（PNG/JPG/WEBP/BMP/GIF/AVIF），全程在浏览器本地解析，不上传服务器、无文件大小限制。Ctrl + 滚轮或双指缩放。下载 ZIP 可保留图片附件。",
   );
 }
 $("#help").onclick = guide;
@@ -209,10 +294,152 @@ function pane(name: string) {
 let active: Item,
   mode = "preview",
   zoom = 100,
+  showBoxes = true,
+  activeFilter = "all",
   engine: Engine | null,
   job: AbortController | null,
   md = "",
   asJson = "";
+const recentItems: RecentEntry[] = [];
+const FILTER_META: [string, string][] = [
+  ["all", "全部"],
+  ["table", "表格"],
+  ["equation", "公式"],
+  ["image", "图片"],
+  ["title", "标题"],
+  ["seal", "印章"],
+];
+$("#toggle-boxes").onclick = () => {
+  showBoxes = !showBoxes;
+  $(".paper").classList.toggle("boxes-off", !showBoxes);
+  $("#toggle-boxes").setAttribute("aria-pressed", String(showBoxes));
+};
+function matchesFilter(el: HTMLElement | SVGElement, filter: string): boolean {
+  if (filter === "all") return true;
+  const cat = el.dataset.cat || "text";
+  if (cat === filter) return true;
+  if (filter === "equation" && el.dataset.hasMath === "true") return true;
+  return false;
+}
+function applyFilter() {
+  const bar = $("#filter-bar");
+  if (bar) {
+    bar.querySelectorAll<HTMLButtonElement>(".filter-pill").forEach((btn) =>
+      btn.setAttribute("aria-pressed", String(btn.dataset.cat === activeFilter)),
+    );
+  }
+  const showAll = mode !== "preview" || activeFilter === "all";
+  $("#result")
+    .querySelectorAll<HTMLElement>(".plain > *")
+    .forEach((el) => {
+      el.dataset.filterHidden = showAll || matchesFilter(el, activeFilter) ? "false" : "true";
+    });
+  $(".paper")
+    .querySelectorAll<HTMLElement | SVGElement>("polygon, span[data-layer='sample']")
+    .forEach((el) => {
+      el.dataset.filterDim = showAll || matchesFilter(el, activeFilter) ? "false" : "true";
+    });
+}
+function refreshFilterBar() {
+  const bar = $("#filter-bar");
+  if (!bar) return;
+  if (mode !== "preview") {
+    bar.hidden = true;
+    applyFilter();
+    return;
+  }
+  const blocks = [...$("#result").querySelectorAll<HTMLElement>(".plain > *")];
+  const counts: Record<string, number> = {
+    all: blocks.length,
+    table: 0,
+    equation: 0,
+    image: 0,
+    title: 0,
+    seal: 0,
+  };
+  for (const el of blocks) {
+    const cat = el.dataset.cat || "";
+    if (cat in counts) counts[cat]++;
+    else if (el.dataset.hasMath === "true") counts.equation++;
+  }
+  const nonEmpty = FILTER_META.filter(([k]) => k !== "all" && counts[k] > 0);
+  if (nonEmpty.length === 0) {
+    bar.hidden = true;
+    activeFilter = "all";
+    applyFilter();
+    return;
+  }
+  if (activeFilter !== "all" && !counts[activeFilter]) activeFilter = "all";
+  bar.replaceChildren();
+  for (const [key, label] of [["all", "全部"], ...nonEmpty]) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-pill";
+    btn.dataset.cat = key;
+    btn.setAttribute("aria-pressed", String(activeFilter === key));
+    btn.innerHTML =
+      key === "all"
+        ? label
+        : `${label} <small>${counts[key]}</small>`;
+    btn.onclick = () => {
+      activeFilter = key;
+      applyFilter();
+    };
+    bar.append(btn);
+  }
+  bar.hidden = false;
+  applyFilter();
+}
+function renderRecentList() {
+  const block = $("#recent-block");
+  const list = $("#recent-list");
+  if (!block || !list) return;
+  block.hidden = recentItems.length === 0;
+  list.replaceChildren();
+  for (const entry of recentItems) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "recent-item";
+    btn.dataset.history = entry.historyId;
+    btn.setAttribute("aria-pressed", String(active?.historyId === entry.historyId));
+    const b = document.createElement("b");
+    b.textContent = entry.file;
+    b.title = entry.file;
+    const sm = document.createElement("small");
+    sm.textContent = entry.meta;
+    btn.append(b, sm);
+    btn.onclick = () => restoreRecent(entry);
+    list.append(btn);
+  }
+}
+function restoreRecent(entry: RecentEntry) {
+  endJob();
+  const saved = entry.item;
+  display(saved);
+  if (saved.pages?.length && saved.pageBlobs) {
+    const count = saved.pages.length;
+    const first = saved.first ?? 0;
+    prepare({ first, end: first + count, count, lanes: saved.lanes ?? 1 });
+    for (const p of saved.pages) {
+      const blob = saved.pageBlobs.get(p.index);
+      if (blob) preview(p.index, blob);
+      p.host = active.hosts![p.index - active.first!];
+    }
+    output();
+    if (saved.savedTimingHeader)
+      setTimingDetails(saved.savedTimingHeader, saved.savedTimingBody || "");
+    status(saved.savedStatus || "已解析 " + count + " 页", true);
+    $("#again").disabled = false;
+  } else if (saved.doc) {
+    md = saved.doc.markdown;
+    asJson = JSON.stringify(jsonDoc(saved.doc), null, 2);
+    if (saved.fallback) $(".paper").replaceChildren(plain());
+    $("#count").textContent = saved.doc.source_page_count + " 页";
+    output();
+    status(saved.savedStatus || "Office 解析", true);
+  }
+  renderRecentList();
+}
 function setZoom(value: number) {
   const previous = zoom;
   zoom = Math.min(250, Math.max(30, Math.round(value)));
@@ -265,10 +492,10 @@ function plain(doc: Pick<ParsedDoc, "markdown" | "assets"> = active.doc!) {
     const path = el.dataset.asset!.replace(/^\.\//, "");
     const bytes =
       doc.assets.get(path) ?? doc.assets.get(path.split("/").pop()!);
-    if (!bytes && active.id && path === "/examples/ridge-art.png") {
+    if (!bytes && active.id && path.startsWith("/examples/")) {
       const image = new Image();
       image.src = path;
-      image.alt = "山谷插图";
+      image.alt = "文档插图";
       el.replaceWith(image);
       continue;
     }
@@ -316,6 +543,12 @@ function plain(doc: Pick<ParsedDoc, "markdown" | "assets"> = active.doc!) {
       paragraph.append(row);
     }
   }
+  for (const tbl of div.querySelectorAll<HTMLTableElement>(":scope > table")) {
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    tbl.replaceWith(wrap);
+    wrap.append(tbl);
+  }
   return div;
 }
 function pairBlocks() {
@@ -351,10 +584,21 @@ function markLine(index: string | number, side: string, hover = false) {
         box = el.getBBox(),
         view = el.ownerSVGElement!.viewBox.baseVal;
       badge.className = "block-badge";
+      badge.dataset.cat = el.dataset.cat || "text";
       badge.textContent = el.dataset.label!;
       badge.style.left = Math.min(85, (100 * box.x) / view.width) + "%";
       badge.style.top = "max(22px," + (100 * box.y) / view.height + "%)";
       el.closest(".source-page")!.append(badge);
+    } else if (el.dataset.layer === "sample" && el.dataset.label) {
+      const badge = document.createElement("span");
+      badge.className = "block-badge";
+      badge.dataset.cat = el.dataset.cat || "text";
+      badge.textContent = el.dataset.label;
+      const leftPct = parseFloat(el.style.left) || 0;
+      const topPct = parseFloat(el.style.top) || 0;
+      badge.style.left = Math.min(85, leftPct) + "%";
+      badge.style.top = "max(22px," + topPct + "%)";
+      $(".paper").append(badge);
     }
   }
   if (hover) return;
@@ -378,6 +622,10 @@ function lineLink(
       markLine(index, side, true);
   };
   el.onpointerdown = () => markLine(index, side, true);
+  el.onmousedown = (e) => {
+    if (e.detail > 1 && (side === "box" || el.querySelector("img")))
+      e.preventDefault();
+  };
   el.onclick = () => markLine(index, side);
   el.setAttribute("tabindex", "0");
   el.setAttribute("role", "button");
@@ -477,19 +725,32 @@ function output() {
       const result = document.createElement("div");
       result.className = "plain";
       const example = active as Example;
-      example.records.forEach(({ bbox }, i) => {
-        const [x, y, right, bottom] = bbox;
+      example.records.forEach((rec, i) => {
+        const [x, y, right, bottom] = rec.bbox;
+        const cat = blockCategory(rec);
+        const origLabel = ("original_label_zh" in rec && rec.original_label_zh) || CAT_LABELS[cat] || "正文";
         const region = document.createElement("span");
         region.dataset.layer = "sample";
+        region.dataset.cat = cat;
+        region.dataset.label = String(origLabel);
         region.style.cssText = `position:absolute;left:${x / 10}%;top:${y / 10}%;width:${(right - x) / 10}%;height:${(bottom - y) / 10}%;pointer-events:auto;cursor:pointer`;
         region.setAttribute("aria-label", "查看第 " + (i + 1) + " 段解析");
         $(".paper").append(region);
         lineLink(region, i, "box");
       });
       result.append(...plain({ markdown: md, assets: new Map() }).childNodes);
-      Array.from(result.children).forEach((el, i) =>
-        lineLink(el as HTMLElement, i, "text"),
-      );
+      Array.from(result.children).forEach((el, i) => {
+        const hEl = el as HTMLElement;
+        const rec = example.records[i];
+        if (rec) {
+          const cat = blockCategory(rec);
+          const procLabel = ("processed_label_zh" in rec && rec.processed_label_zh) || CAT_LABELS[cat] || "正文";
+          hEl.dataset.cat = cat;
+          hEl.dataset.label = String(procLabel);
+        }
+        if (hEl.querySelector("math")) hEl.dataset.hasMath = "true";
+        lineLink(hEl, i, "text");
+      });
       area.append(result);
     } else {
       area.append(plain());
@@ -499,6 +760,7 @@ function output() {
   area.scrollTop = area.scrollLeft = 0;
   if (active.hosts) scrollPage(area, active.position!);
   summary();
+  refreshFilterBar();
 }
 function releaseImage() {
   for (const url of attachments.values()) URL.revokeObjectURL(url);
@@ -511,12 +773,15 @@ function status(text: string, real = false) {
 function display(item: Item) {
   releaseImage();
   mode = "preview";
+  activeFilter = "all";
   viewer?.destroy();
   viewer = null;
   $(".paper").classList.remove("office");
+  $(".paper").classList.toggle("boxes-off", !showBoxes);
   active = item;
   $("#again").disabled = true;
   $("#pager").hidden = true;
+  setTimingDetails("", "");
   $("#count").textContent = $("#state").title = md = asJson = "";
   const size = item.input?.size;
   $("#filesize").textContent =
@@ -550,6 +815,7 @@ function display(item: Item) {
       el.setAttribute("aria-pressed", String(el.dataset.id === item.id)),
     );
   output();
+  renderRecentList();
   pane("source");
 }
 function prepare({ first, end, count, lanes }: RangeInfo) {
@@ -568,6 +834,8 @@ function prepare({ first, end, count, lanes }: RangeInfo) {
   position(0);
 }
 function preview(index: number, blob: Blob) {
+  if (!active.pageBlobs) active.pageBlobs = new Map();
+  active.pageBlobs.set(index, blob);
   const host = active.hosts![index - active.first!];
   const img = new Image();
   img.alt = "原件第 " + (index + 1) + " 页";
@@ -585,6 +853,7 @@ function ready(page: Page) {
   $(".waiting")?.remove();
   resultPage(page);
   summary();
+  refreshFilterBar();
 }
 function position(i: number) {
   active.position = i;
@@ -644,6 +913,16 @@ display(
 function exportDocument(json = mode === "json") {
   if (!active.pages) return json ? asJson : md;
   const docs = active.pages.map((page) => page.doc);
+  if (active.documentResult) {
+    if (!json) return active.documentResult.markdown;
+    return JSON.stringify({
+      ...active.documentResult,
+      source_page_count: docs[0].source_page_count,
+      assets: [...new Set(docs.flatMap(doc => [...doc.assets.keys()]))],
+      diagnostics: docs.flatMap(doc => doc.diagnostics),
+      metadata: docs.map(doc => doc.metadata),
+    }, null, 2);
+  }
   return json
     ? JSON.stringify(
         docs.length === 1 ? jsonDoc(docs[0]) : docs.map(jsonDoc),
@@ -653,28 +932,139 @@ function exportDocument(json = mode === "json") {
     : docs.map((doc) => doc.markdown).join("\n\n---\n\n");
 }
 $("#copy").onclick = () => copyText(exportDocument(), $("#copy"));
-function download(ext: string) {
+let fflateLoading: Promise<void> | null = null;
+function ensureFflate() {
+  if (typeof fflate !== "undefined") return Promise.resolve();
+  return (fflateLoading ??= new Promise<void>((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "/assets/fflate.js";
+    s.onload = () => resolve();
+    s.onerror = () => {
+      fflateLoading = null;
+      reject(Error("ZIP 打包模块加载失败"));
+    };
+    document.head.append(s);
+  }));
+}
+async function fetchAsPng(url: string): Promise<Uint8Array> {
+  const res = await fetch(url);
+  if (!res.ok) throw Error("图片读取失败: " + url);
+  const blob = await res.blob();
+  if (blob.type === "image/png" && url.toLowerCase().endsWith(".png"))
+    return new Uint8Array(await blob.arrayBuffer());
+  const bitmap = await createImageBitmap(blob);
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const png = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png"),
+  );
+  if (!png) throw Error("图片转换为 PNG 失败");
+  return new Uint8Array(await png.arrayBuffer());
+}
+async function download(ext: string) {
   const a = document.createElement("a");
-  const name = active.file.replace(/\.[^.]+$/, "");
+  const rawName = active.file.replace(/\.[^.]+$/, "").trim() || "document";
+  const name = rawName.replace(/[\\/:*?"<>|]/g, "_") || "document";
   if (ext === "zip") {
+    await ensureFflate();
     const files = Object.create(null);
+    const isOffice = !active.pages && !!active.doc;
+    const method = isOffice ? "office" : "auto";
+    const prefix = method + "/";
     let markdown = exportDocument(false);
-    for (const doc of active.pages?.map((p) => p.doc) ?? [active.doc]) {
-      if (!doc) continue;
-      for (const [path, bytes] of doc.assets) {
+    let contentList: unknown = null;
+    let middleJson: unknown = null;
+
+    if (active.pages) {
+      const docs = active.pages.map((p) => p.doc);
+      contentList = active.documentResult
+        ? active.documentResult.content_list_json
+        : docs.length === 1
+          ? docs[0].content_list_json
+          : docs.flatMap((d) => d.content_list_json);
+      const pdfInfo = active.documentResult
+        ? active.documentResult.middle_json
+        : docs.flatMap((d) => d.middle_json);
+      middleJson = Array.isArray(pdfInfo)
+        ? { _backend: "pipeline", _version_name: "0.9.11", pdf_info: pdfInfo }
+        : pdfInfo;
+      for (const doc of docs) {
+        for (const [path, bytes] of doc.assets) {
+          const leaf = path.split(/[\\/]/).pop();
+          if (!leaf || leaf === "." || leaf === "..") continue;
+          const target = "images/" + leaf;
+          files[prefix + target] = bytes;
+          for (const ref of [path, "images//" + leaf, "./images/" + leaf]) {
+            markdown = markdown.replaceAll("](" + ref + ")", () => "](" + target + ")");
+            markdown = markdown.replaceAll('src="' + ref + '"', () => 'src="' + target + '"');
+          }
+        }
+      }
+    } else if (active.doc) {
+      contentList = active.doc.content_list_json ?? jsonDoc(active.doc);
+      if (active.doc.middle_json != null) {
+        middleJson = Array.isArray(active.doc.middle_json)
+          ? { _backend: "pipeline", _version_name: "0.9.11", pdf_info: active.doc.middle_json }
+          : active.doc.middle_json;
+      }
+      for (const [path, bytes] of active.doc.assets) {
         const leaf = path.split(/[\\/]/).pop();
         if (!leaf || leaf === "." || leaf === "..") continue;
         const target = "images/" + leaf;
-        files[target] = bytes;
-        for (const ref of [path, "images//" + leaf, "./images/" + leaf])
-          markdown = markdown.replaceAll(
-            "](" + ref + ")",
-            () => "](" + target + ")",
-          );
+        files[prefix + target] = bytes;
+        for (const ref of [path, "images//" + leaf, "./images/" + leaf]) {
+          markdown = markdown.replaceAll("](" + ref + ")", () => "](" + target + ")");
+          markdown = markdown.replaceAll('src="' + ref + '"', () => 'src="' + target + '"');
+        }
       }
+    } else if (active.id) {
+      const sample = examples.find((item) => item.id === active.id);
+      const records = sample
+        ? (JSON.parse(JSON.stringify(sample.records)) as Record<string, unknown>[])
+        : [];
+      const imgUrls = new Set<string>();
+      for (const rec of records) {
+        if (typeof rec.img_path === "string" && rec.img_path.startsWith("/examples/"))
+          imgUrls.add(rec.img_path);
+      }
+      for (const m of markdown.matchAll(/!\[[^\]]*\]\((\/examples\/[^)\s]+)\)/g))
+        imgUrls.add(m[1]);
+      const rewrite = new Map<string, string>();
+      await Promise.all(
+        [...imgUrls].map(async (url) => {
+          const leaf = url.split("/").pop();
+          if (!leaf) return;
+          const pngLeaf = leaf.replace(/\.[^.]+$/, ".png");
+          const target = "images/" + pngLeaf;
+          try {
+            files[prefix + target] = await fetchAsPng(url);
+            rewrite.set(url, target);
+          } catch {}
+        }),
+      );
+      for (const [from, to] of rewrite) {
+        markdown = markdown.replaceAll("](" + from + ")", () => "](" + to + ")");
+        for (const rec of records) {
+          if (rec.img_path === from) rec.img_path = to;
+        }
+      }
+      contentList = records;
     }
-    files["document.md"] = fflate.strToU8(markdown);
-    files["document.json"] = fflate.strToU8(exportDocument(true));
+
+    files[prefix + name + ".md"] = fflate.strToU8(markdown);
+    if (contentList != null) {
+      files[prefix + name + "_content_list.json"] = fflate.strToU8(
+        JSON.stringify(contentList, null, 2),
+      );
+    }
+    if (middleJson != null) {
+      files[prefix + name + "_middle.json"] = fflate.strToU8(
+        JSON.stringify(middleJson, null, 2),
+      );
+    }
     a.href = URL.createObjectURL(
       new Blob([fflate.zipSync(files, { level: 0 })], {
         type: "application/zip",
@@ -691,28 +1081,33 @@ function download(ext: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-$("#save").onclick = () => {
-  message(
-    "下载解析结果",
-    active.pages
-      ? "包含已解析的 " + active.pages.length + " 页"
-      : "包含整份文档",
-  );
-  for (const [ext, label] of [
-    ["zip", "ZIP · Markdown、JSON 和可用图片"],
-    ["md", "Markdown"],
-    ["json", "JSON"],
-  ]) {
-    const btn = document.createElement("button");
-    btn.className = "download-choice";
-    btn.textContent = label;
-    btn.onclick = () => {
-      download(ext);
-      dialog.close();
-    };
-    dialog.append(btn);
-  }
+function closeSaveMenu() {
+  const menu = $("#save-menu");
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  $("#save").setAttribute("aria-expanded", "false");
+}
+$("#save").onclick = (e) => {
+  e.stopPropagation();
+  const menu = $("#save-menu");
+  const open = menu.hidden;
+  menu.hidden = !open;
+  $("#save").setAttribute("aria-expanded", String(open));
 };
+$("#save-menu")
+  .querySelectorAll<HTMLButtonElement>(".save-item")
+  .forEach((btn) => {
+    btn.onclick = () => {
+      download(btn.dataset.ext!);
+      closeSaveMenu();
+    };
+  });
+document.addEventListener("click", (e) => {
+  if (!(e.target as HTMLElement)?.closest(".save-wrap")) closeSaveMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSaveMenu();
+});
 function stopped(text: string) {
   status(text);
   if ($(".waiting")) {
@@ -726,36 +1121,45 @@ $("#cancel").onclick = () => {
   endJob();
   stopped("已取消");
 };
+const SUPPORTED_RE = /\.(pdf|docx?|xlsx?|pptx?|png|jpe?g|webp|bmp|gif|avif)$/i;
+const VISUAL_RE = /\.(pdf|png|jpe?g|webp|bmp|gif|avif)$/i;
 async function parse(file: File) {
   if (!file) return;
 
-  if (!/\.(pdf|docx?|xlsx?|pptx?|png|jpe?g)$/i.test(file.name))
-    return message("此格式暂未接入", "请选择 PDF、Office、PNG 或 JPEG 文件。");
-  if (file.size > 32000000)
-    return message("文件过大", "体验原型限制单个文件不超过 32 MB。");
+  if (!SUPPORTED_RE.test(file.name))
+    return message(
+      "此格式暂未接入",
+      "支持 PDF、Word（DOC/DOCX）、Excel（XLS/XLSX）、PPT（PPT/PPTX）及图片（PNG/JPG/WEBP/BMP/GIF/AVIF）。",
+    );
+  const task = new AbortController();
   if (
-    /\.(pdf|png|jpe?g)$/i.test(file.name) &&
-    !(await confirmModels("document"))
+    VISUAL_RE.test(file.name) &&
+    !(/\.pdf$/i.test(file.name) && hasLayoutSession()) &&
+    !(await confirmModels(
+      /\.pdf$/i.test(file.name) ? "layout" : "image",
+      task.signal,
+    ))
   )
     return;
   endJob();
-  const task = new AbortController();
   job = task;
-  const pages: Page[] | null = /\.(pdf|png|jpe?g)$/i.test(file.name)
+  const pages: Page[] | null = VISUAL_RE.test(file.name)
     ? []
     : null;
-  display({ file: file.name, input: file, pages, position: 0 });
+  const historyId = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6);
+  display({ file: file.name, input: file, pages, pageBlobs: new Map(), position: 0, historyId });
   progressUI.start("准备解析");
   $("#cancel").hidden = false;
 
   const start = performance.now();
+  setTimingDetails("", "");
   try {
     const report = (p: Progress) => {
       if (job === task) progressUI.update(p);
     };
     let label;
     if (pages) {
-      await documentPages(
+      const documentResult = await documentPages(
         file,
         task.signal,
         report,
@@ -765,30 +1169,62 @@ async function parse(file: File) {
         status,
       );
       if (job !== task) return;
+      active.documentResult = documentResult;
       label =
         pages.length +
         " 页 · " +
         [...new Set(pages.map((p) => p.backend))].join(" / ") +
         (active.lanes! > 1 ? " · 双路" : "");
-      if (pages[0]?.warm) label += " · 热启动";
+      if (pages.every(p => p.warm)) label += " · 版面热启动";
       if (pages.some((p) => p.doc.diagnostics.length))
         label += " · 部分识别失败";
-      $("#state").title = pages
+      const peak = (key: string) => {
+        const slowest = pages.reduce((a, b) => a.timings[key] >= b.timings[key] ? a : b);
+        return "p" + (slowest.index + 1) + " " + Math.round(slowest.timings[key]) + "ms";
+      };
+      const summary = ["layout", "ocr", "regions"].map(k => k + " max " + peak(k)).join(" · ");
+      const details = summary + "\n" + pages
         .map(
           (p) =>
             "第 " +
             (p.index + 1) +
             " 页 " +
             p.method +
-            (p.prefetched ? "（版面与上页 OCR 并行）" : "") +
+            (p.regionBackend ? " (" + p.regionBackend + ")" : "") +
+            (p.ocrBackend ? " (" + p.ocrBackend + ")" : "") +
+            (p.prefetched ? "（版面预取）" : "") +
             " · " +
-            Object.entries(p.timings)
-              .map(([k, t]) => k + " " + Math.round(t) + "ms")
-              .join(" "),
+            [
+              ...p.doc.diagnostics,
+              Object.entries(p.timings)
+                .map(([k, t]) => k + " " + Math.round(t) + "ms")
+                .join(" "),
+            ].join(" · "),
         )
         .join("\n");
+      const elapsed = ((performance.now() - start) / 1000).toFixed(2);
+      const finalStatus = label + " · " + elapsed + " 秒";
+      active.savedStatus = finalStatus;
+      active.savedTimingHeader = finalStatus;
+      active.savedTimingBody = details;
+      setTimingDetails(finalStatus, details);
+      status(finalStatus, true);
+      const ext = file.name.split(".").pop()!.toUpperCase();
+      const idx = recentItems.findIndex((r) => r.file === file.name && r.item.input?.size === file.size);
+      if (idx >= 0) recentItems.splice(idx, 1);
+      recentItems.unshift({
+        historyId: active.historyId!,
+        file: file.name,
+        ext,
+        meta: `${pages.length} 页 · ${elapsed}s`,
+        item: active,
+      });
+      if (recentItems.length > 8) recentItems.pop();
+      renderRecentList();
     } else {
-      const sdk = await import(/* @vite-ignore */ String("/sdk/index.js"));
+      const sdk = await import(
+        /* @vite-ignore */ new URL("/sdk/index.js", location.origin).href
+      );
       if (job !== task) return;
       engine ??= sdk.createEngine();
       const doc = await engine!.parse(file, {
@@ -803,14 +1239,27 @@ async function parse(file: File) {
       label = active.fallback ? "Office 内容预览" : "Office 解析";
       $("#count").textContent = doc.source_page_count + " 页";
       output();
+      const elapsed = ((performance.now() - start) / 1000).toFixed(2);
+      const finalStatus = label + " · " + elapsed + " 秒";
+      active.savedStatus = finalStatus;
+      status(finalStatus, true);
+      const ext = file.name.split(".").pop()!.toUpperCase();
+      const idx = recentItems.findIndex((r) => r.file === file.name && r.item.input?.size === file.size);
+      if (idx >= 0) recentItems.splice(idx, 1);
+      recentItems.unshift({
+        historyId: active.historyId!,
+        file: file.name,
+        ext,
+        meta: `${doc.source_page_count} 页 · ${elapsed}s`,
+        item: active,
+      });
+      if (recentItems.length > 8) recentItems.pop();
+      renderRecentList();
     }
-    status(
-      label + " · " + ((performance.now() - start) / 1000).toFixed(2) + " 秒",
-      true,
-    );
   } catch (e) {
     if (job === task) {
       task.abort();
+      if ((e as Error).name === "AbortError") return stopped("已取消");
       stopped("解析失败");
       message(
         "无法解析此文件",
@@ -854,6 +1303,8 @@ window.addEventListener("pagehide", (e) => {
   engine = null;
   if (!e.persisted) releaseImage();
 });
+
+setTimeout(() => { void prewarmLayout(); }, 300);
 
 export const controller = {
   preset,

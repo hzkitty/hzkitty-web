@@ -1,5 +1,4 @@
-import type { Report, Table, Line, NativeTable } from "./types";
-import { cleanFragment } from "./visual";
+import type { Report, Table, Line, TableInput } from "./types";
 import { infer } from "./inference";
 function pngFile(canvas: HTMLCanvasElement) {
   return new Promise<File>((resolve, reject) =>
@@ -10,75 +9,15 @@ function pngFile(canvas: HTMLCanvasElement) {
     ),
   );
 }
-function tableText(
-  data: Table,
-  lines: Omit<Line, "confidence">[],
-  source = "ocr",
-) {
-  const cells = data.cell_bboxes.map((box) => {
-    if (box.length === 4) return box;
-    const xs = box.filter((_, i) => i % 2 === 0),
-      ys = box.filter((_, i) => i % 2);
-    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-  });
-  const values = cells.map(() => "");
-  const projected = source !== "ocr";
-  const last: { x: number; y: number }[] = [];
-  if (
-    projected &&
-    (lines.length < cells.length * 0.92 || lines.length > cells.length * 5)
-  )
-    return null;
-  for (const { points, text, gap } of lines) {
-    const x = points.reduce((s, p) => s + p[0], 0) / points.length,
-      y = points.reduce((s, p) => s + p[1], 0) / points.length;
-    let idx = projected
-      ? -1
-      : cells.findIndex(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b);
-    let space = !!values[idx];
-    if (projected) {
-      // Neighbouring SLANet boxes can overlap or have small gaps.
-      let distance = Infinity;
-      idx = -1;
-      for (let i = 0; i < cells.length; i++) {
-        const [l, t, r, b] = cells[i];
-        if (!(r > l && b > t)) continue;
-        const dx = (x - (l + r) / 2) / (r - l),
-          dy = (y - (t + b) / 2) / (b - t);
-        if (Math.abs(dx) > 0.56 || Math.abs(dy) > 0.56) continue;
-        const score = dx * dx + dy * dy;
-        if (score < distance) {
-          idx = i;
-          distance = score;
-        }
-      }
-      if (idx < 0) return null;
-      const prev = last[idx];
-      if (
-        prev &&
-        (x < prev.x ||
-          Math.abs(y - prev.y) > (cells[idx][3] - cells[idx][1]) * 0.36)
-      )
-        return null;
-      last[idx] = { x, y };
-      space = !!prev && gap !== false;
-    }
-    if (idx >= 0) values[idx] += (space ? " " : "") + text;
-  }
-  const grid = cleanFragment(data.tokens.join("")).querySelector("table");
-  if (
-    projected &&
-    (!grid ||
-      grid.querySelectorAll("td,th").length !== cells.length ||
-      cells.length < 4 ||
-      values.filter(Boolean).length < cells.length * 0.92)
-  )
-    return null;
-  if (!grid) return data;
-  grid
-    .querySelectorAll("td,th")
-    .forEach((el, i) => (el.textContent = values[i] || ""));
-  return { ...data, values, html: grid.outerHTML, textSource: source };
+function renderTable(data: Table, source: string) {
+  if (!data.html || !data.values)
+    throw Error("Invalid table result. Check the WASM SDK version.");
+  return { ...data, textSource: source };
+}
+
+function ocrToken({ points, text }: Line) {
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  return { text, bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
 }
 // Straighten long arcs around the common seal centre and batch the crops into one OCR input.
 async function sealText(
@@ -152,7 +91,7 @@ async function sealText(
     text: lines
       .filter(
         (row) =>
-          Math.floor(
+          row.confidence >= 0.5 && Math.floor(
             row.points.reduce((s, p) => s + p[1], 0) / row.points.length / 120,
           ) === i,
       )
@@ -160,60 +99,23 @@ async function sealText(
       .join(" "),
   }));
 }
-async function pdfTable(
-  data: Table,
-  file: File,
-  { words, lines, width, height, bbox: [x, y, r, b] }: NativeTable,
-) {
-  if (!(r > x && b > y)) return null;
-  const view = new DataView(await file.slice(0, 24).arrayBuffer());
-  const sx = view.getUint32(16) / (r - x),
-    sy = view.getUint32(20) / (b - y);
-  function project(cx: number, cy: number) {
-    return cx >= x && cx <= r && cy >= y && cy <= b
-      ? [[(cx - x) * sx, (cy - y) * sy]]
-      : null;
-  }
-  if (words) {
-    const parts = [];
-    for (const word of words) {
-      const points = project((word.l + word.r) / 2, (word.t + word.b) / 2);
-      if (!points) continue;
-      if (!word.text) {
-        parts.length = 0;
-        break;
-      }
-      parts.push({ text: word.text, points, gap: word.gap });
-    }
-    const result = tableText(data, parts, "pdf");
-    if (result) return result;
-  }
-  if (!lines) return null;
-  const parts = [];
-  for (const line of lines) {
-    const cx = line.points.reduce((s, p) => s + p[0], 0) / line.points.length;
-    const cy = line.points.reduce((s, p) => s + p[1], 0) / line.points.length;
-    const points = project((1000 * cx) / width, (1000 * cy) / height);
-    if (!points) continue;
-    if (!(line.confidence >= 0.85) || !line.text) return null;
-    parts.push({ text: line.text, points });
-  }
-  return tableText(data, parts, "page-ocr");
-}
 async function recognize(
   file: File,
   key: string,
   signal: AbortSignal,
   report: Report,
-  native?: NativeTable,
+  table?: TableInput,
+  lane = 0,
+  cpuOnly = false,
 ) {
-  const data = await infer(file, key, signal, report);
-  if (key === "table" && native) {
-    const result = await pdfTable(data, file, native);
-    if (result) return result;
+  if (key === "table") {
+    if (table) return infer(file, key, signal, report, table.tokens);
+    // Standalone table images have no PDF region plan.
+    const lines: Line[] = await infer(file, "ocr", signal, report);
+    const data = await infer(file, key, signal, report, lines.map(ocrToken));
+    return renderTable(data, "ocr");
   }
-  if (key === "table")
-    return tableText(data, await infer(file, "ocr", signal, report));
+  const data = await infer(file, key, signal, report, undefined, lane, cpuOnly);
   if (key === "seal") return sealText(file, data, signal, report);
   return data;
 }
@@ -271,4 +173,4 @@ function gestures(
   host.addEventListener("touchend", () => (distance = null));
 }
 
-export { gestures, recognize, pdfTable, pngFile };
+export { gestures, recognize, pngFile };

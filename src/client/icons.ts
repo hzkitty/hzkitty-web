@@ -23,4 +23,5 @@ export const icons = {
   menu: svg("M3 6H21M3 12H21M3 18H21", 24),
   doc: svg("M14 2H5V22H19V7L14 2V7H19M9 12H15M9 16H14", 29),
   copy: svg("M8 8H20V21H8ZM4 16V3H15", 17),
+  download: svg("M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4", 17),
 };

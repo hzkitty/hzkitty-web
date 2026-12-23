@@ -4,6 +4,7 @@ interface Controls {
   "#outline": HTMLInputElement;
   "#reading-order": HTMLInputElement;
   "#save": HTMLButtonElement;
+  "#timing-btn": HTMLButtonElement;
   "#run-mobile": HTMLButtonElement;
   "#again": HTMLButtonElement;
   "#prev": HTMLButtonElement;

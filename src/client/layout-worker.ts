@@ -1,9 +1,9 @@
 // The pinned local SDK ships this module for its PDF pipeline.
 import { openLayout } from "/sdk/layout-engine.mjs";
+let model: Awaited<ReturnType<typeof openLayout>> | undefined;
 self.onmessage = async ({ data: file }) => {
-  let model;
   try {
-    model = await openLayout(
+    model ??= await openLayout(
       location.origin,
       (progress) => postMessage({ progress }),
       undefined,
@@ -16,7 +16,5 @@ self.onmessage = async ({ data: file }) => {
     postMessage({ result: { width, height, regions } });
   } catch (e) {
     postMessage({ error: (e as Error).message });
-  } finally {
-    await model?.release();
   }
 };

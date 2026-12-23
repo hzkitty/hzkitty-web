@@ -17,8 +17,8 @@ export const modelSpecs = {
   ],
   table: [
     "表格结构",
-    "SLANet-plus",
-    "38.9 MB",
+    "LynxTSR",
+    "79.1 MB",
     "table",
     "识别单元格与文字，导出 HTML 表格。",
     "M3 4h18v16H3zM3 9h18M3 14h18M9 9v11M15 9v11",

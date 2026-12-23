@@ -1,7 +1,7 @@
 import examples from "./samples.json";
 export type Example = (typeof examples)[number];
 function paper(doc: Example) {
-  return `<img src="/examples/${doc.id}-page.png" alt="${doc.label}第 ${doc.page} 页" style="width:100%;height:auto;display:block">`;
+  return `<img src="/examples/${doc.id}-page.webp" alt="${doc.label}第 ${doc.page} 页" decoding="async" style="width:100%;height:auto;display:block">`;
 }
 function toMarkdown(doc: Example) {
   return doc.markdown;

@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { readFile } from "node:fs/promises";
 
 const repo = resolve(process.env.RAPIDDOC_ROOT || "../RapidDoc");
-const { chromium } = createRequire(resolve(repo, "bindings/wasm/package.json"))(
+const { chromium } = createRequire(resolve(process.env.RAPIDDOC_WASM_DIR || ".local-sdk", "package.json"))(
   "playwright-core",
 );
 const base = process.env.SITE_URL || "http://127.0.0.1:4322/";
@@ -34,7 +34,7 @@ try {
   await page.click(".mascot");
   assert.match(await page.innerText(".bubble"), /喵/);
   await page.click('[data-sample="1"]');
-  assert.match(await page.innerText(".file"), /文档解析评测简报/);
+  assert.match(await page.innerText(".file"), /比亚迪2025Q1财报摘要/);
   await go("/rapiddoc");
   await page.click('[data-sample="2"]');
   await page.click(".original button:nth-of-type(3)");
@@ -44,15 +44,15 @@ try {
   assert.match(await page.innerText(".snippet:not([hidden]) pre"), /cargo add/);
   await page.click("#try");
   await page.waitForFunction(() => document.body.dataset.ready === "workbench");
-  assert.equal(new URL(page.url()).hash, "#math");
-  await page.click('[data-id="scores"]');
+  assert.equal(new URL(page.url()).hash, "#formula");
+  await page.click('[data-id="finance"]');
   assert.equal(await page.innerText("#kind"), "PDF");
   await go("/models");
   assert.equal(await page.locator(".models button").count(), 6);
   await page.click("[data-key=formula]");
   await page.waitForFunction(
     () =>
-      location.hash === "#math" &&
+      location.hash === "#formula" &&
       document.querySelector("[data-key=formula]").ariaPressed === "true",
   );
   await page.waitForFunction(
@@ -95,11 +95,13 @@ try {
   await page.fill("#range", "6");
   await page.click("#apply");
   assert.deepEqual(weights, []);
+  const approve = () => page.click('.model-consent [value="yes"]',{timeout:120000});
   await page.setInputFiles(
     "#file",
     resolve(repo, "demo/pdfs/示例1-论文模板.pdf"),
   );
-  await page.click('.model-consent [value="yes"]');
+  await approve(); // Layout
+  await approve(); // Formula, only after layout detects equations
   await page.waitForFunction(
     () => document.querySelectorAll("#result math").length === 5,
     null,
@@ -138,7 +140,7 @@ try {
     "#file",
     resolve(repo, "demo/pdfs/示例1-论文模板.pdf"),
   );
-  await page.click('.model-consent [value="yes"]');
+
   await page.waitForFunction(
     () => document.querySelectorAll("#result math").length === 5,
     null,

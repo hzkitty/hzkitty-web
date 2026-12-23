@@ -20,13 +20,18 @@ export default function DocumentWorkbench() {
             type="file"
             hidden
             id="file"
-            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.bmp,.gif,.avif"
           />
           <p className="hint">
-            拖入 PDF、Office、图片
+            PDF · Office · 常见图片
             <br />
-            或粘贴截图
+            拖拽文件或 Ctrl+V 粘贴
           </p>
+
+          <div id="recent-block" hidden>
+            <div className="rail-label">最近解析</div>
+            <div id="recent-list" className="recent-list"></div>
+          </div>
 
           <div className="rail-label">示例文档</div>
           <div className="presets">
@@ -42,9 +47,9 @@ export default function DocumentWorkbench() {
                   className="mini"
                   dangerouslySetInnerHTML={{ __html: paper(doc) }}
                 />
-                <div>
+                <div className="preset-info">
                   <b>{doc.label}</b>
-                  <small>{doc.type}</small>
+                  <small>{"tag" in doc && doc.tag ? doc.tag : doc.type}</small>
                 </div>
               </button>
             ))}
@@ -63,6 +68,14 @@ export default function DocumentWorkbench() {
               <small id="filesize"></small>
             </div>
             <div className="zoom">
+              <button
+                id="toggle-boxes"
+                type="button"
+                aria-pressed="true"
+                title="显示或隐藏版面标注框"
+              >
+                标注框
+              </button>
               <button data-glyph="minus" aria-label="缩小" id="minus"></button>
               <button id="scale" title="恢复默认尺寸">
                 100%
@@ -74,9 +87,12 @@ export default function DocumentWorkbench() {
           <div className="stage">
             <div className="paper"></div>
           </div>
-          <TaskProgress/>
-<div className="status">
+          <TaskProgress />
+          <div className="status">
             <span id="state" role="status"></span>
+            <button hidden id="timing-btn" type="button">
+              耗时明细
+            </button>
             <button hidden id="cancel">
               取消
             </button>
@@ -142,11 +158,57 @@ export default function DocumentWorkbench() {
                 aria-label="复制结果"
                 title="复制结果"
               ></button>
-              <button id="save">
-                <span data-glyph="download"></span>下载
-              </button>
+              <div className="save-wrap">
+                <button
+                  id="save"
+                  data-icon="download"
+                  aria-label="下载"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  title="下载解析结果"
+                ></button>
+                <div id="save-menu" className="save-menu" hidden>
+                  <button
+                    type="button"
+                    className="save-item"
+                    data-ext="zip"
+                    aria-label="ZIP"
+                  >
+                    <span className="fmt-badge" data-fmt="zip">ZIP</span>
+                    <span>
+                      <b>导出 ZIP</b>
+                      <small>Markdown、JSON 与提取图片</small>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="save-item"
+                    data-ext="md"
+                    aria-label="Markdown"
+                  >
+                    <span className="fmt-badge" data-fmt="md">MD</span>
+                    <span>
+                      <b>Markdown</b>
+                      <small>包含文字、表格与公式排版</small>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="save-item"
+                    data-ext="json"
+                    aria-label="JSON"
+                  >
+                    <span className="fmt-badge" data-fmt="json">{`{}`}</span>
+                    <span>
+                      <b>JSON</b>
+                      <small>包含版面坐标与结构信息</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
+          <div id="filter-bar" className="filter-bar" hidden role="group" aria-label="按元素筛选"></div>
           <div id="result" tabIndex={0} aria-label="解析结果"></div>
           <div className="status">
             <span id="result-label"></span>

@@ -1,9 +1,34 @@
 ---
 import katex from "katex";
 import ProjectDemo from "./ProjectDemo";
-import {examples} from "../client/documents";
-const math = Object.fromEntries(examples.flatMap(doc => doc.markdown.split("\n\n")
- .filter(block => block.startsWith("$$"))
- .map(block => [block, katex.renderToString(block.slice(2,-2),{output:"mathml",displayMode:true})])));
+import { examples } from "../client/documents";
+
+const math: Record<string, string> = {};
+const inlineRe = /(?<!\\)\$([^\n$]+?)\$/g;
+
+for (const doc of examples) {
+  for (const block of doc.markdown.split("\n\n")) {
+    if (block.startsWith("$$") && block.endsWith("$$")) {
+      if (!math[block]) {
+        math[block] = katex.renderToString(block.slice(2, -2).trim(), {
+          output: "mathml",
+          displayMode: true,
+          throwOnError: false,
+        });
+      }
+    } else {
+      for (const m of block.matchAll(inlineRe)) {
+        const token = m[0];
+        if (!math[token]) {
+          math[token] = katex.renderToString(m[1].trim(), {
+            output: "mathml",
+            displayMode: false,
+            throwOnError: false,
+          });
+        }
+      }
+    }
+  }
+}
 ---
 <ProjectDemo client:load math={math} />

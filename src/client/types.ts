@@ -1,4 +1,5 @@
 export interface Progress {
+  provider?: string;
   stage: string;
   role?: string;
   completed?: number;
@@ -20,23 +21,13 @@ export interface Region {
 }
 export interface Table {
   cell_bboxes: number[][];
+  logic_points?: number[][];
   tokens: string[];
   values?: string[];
   html?: string;
 }
-export interface NativeTable {
-  words?: {
-    l: number;
-    t: number;
-    r: number;
-    b: number;
-    text: string;
-    gap?: boolean;
-  }[];
-  lines?: Line[];
-  width: number;
-  height: number;
-  bbox: number[];
+export interface TableInput {
+  tokens?: { text: string; bbox: number[] }[];
 }
 export interface Recognition {
   order: number;
@@ -44,17 +35,19 @@ export interface Recognition {
   value: unknown;
 }
 export interface RegionResults {
+  error?: { message: string; code?: string; name: string };
+  providers?: string[];
   recognized: Recognition[];
-  formulas: (string | null)[];
   diagnostics: string[];
-  regions: Record<number, string>;
 }
-export interface RegionRequest extends Omit<NativeTable, "bbox"> {
+export interface RegionRequest {
+  layoutBusy: boolean;
   tasks: {
     kind: keyof typeof import("./modelSpecs").modelSpecs;
     id: string;
+    region: string;
+    tokens?: TableInput["tokens"];
     order: number;
-    bbox: number[];
   }[];
   index: number;
   port: MessagePort;
@@ -83,6 +76,7 @@ export interface ParsedDoc {
   source_page_count: number;
   content_list_json: Block[];
   middle_json: {
+    page_idx?: number;
     page_size: number[];
     para_blocks: Block[];
     discarded_blocks: Block[];
@@ -102,6 +96,8 @@ export interface Page {
   height: number;
   method: string;
   backend: string;
+  ocrBackend?: string;
+  regionBackend?: string;
   timings: Record<string, number>;
   regions: Region[];
   diagnostics: string[];

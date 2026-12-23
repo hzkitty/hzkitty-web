@@ -6,13 +6,13 @@ const fields = [
   ["tables", "表格识别"],
   ["formulas", "公式识别"],
   ["seals", "印章识别"],
-  ["accelerate", "WebGPU 版面加速"],
+  ["accelerate", "WebGPU 推理加速"],
 ] as const;
 const defaults = {
   tables: true,
   formulas: true,
   seals: true,
-  accelerate: false,
+  accelerate: true,
   range: "",
 };
 
@@ -90,7 +90,7 @@ export function Settings({ bench }: { bench: Bench }) {
             </label>
           ))}
           <p>
-            默认使用 CPU。开启后，尝试用 GPU 分析版面，失败时回退到
+            支持 WebGPU 时默认加速版面、OCR 和表格。公式编码在 GPU 空闲时启用加速。失败时回退到
             CPU。部分设备上可能更慢，识别结果也可能略有差异。
           </p>
           <h3>PDF 页码</h3>

@@ -1,5 +1,6 @@
-import { confirmModels } from "./consent";
+import { releaseRecognizers } from "./inference";
 import { progressUI } from "./progress";
+import { confirmModels } from "./consent";
 import type { Line, Region, Table } from "./types";
 interface Row {
   points: number[][];
@@ -123,9 +124,9 @@ new ResizeObserver(() => setScale(scale)).observe(stage);
 $("#scale").onclick = () => setScale(1);
 $("#minus").onclick = () => setScale(scale - 0.25);
 $("#plus").onclick = () => setScale(scale + 0.25);
-function stop() {
+function stop(cancel = true) {
   progressUI.end();
-  job?.abort();
+  if (cancel) job?.abort();
   job = null;
   run.textContent = "运行模型 · " + modelSpecs[key][2];
   run.classList.remove("running");
@@ -135,6 +136,7 @@ function status(text: string) {
 }
 function chooseModel(id: string) {
   if (!Object.hasOwn(modelSpecs, id)) id = "ocr";
+  if (key !== id) releaseRecognizers();
   key = id as keyof typeof modelSpecs;
   stop();
   const [name, model, size, , desc] = modelSpecs[key];
@@ -162,7 +164,7 @@ async function load(file: File | null) {
   pane("source");
   if (assetUrl) URL.revokeObjectURL(assetUrl);
   assetUrl = file ? URL.createObjectURL(file) : null;
-  const filename = file?.name ?? modelSpecs[key][3] + ".png";
+  const filename = file?.name ?? modelSpecs[key][3] + ".webp";
   $("#filename").textContent = filename;
   $("#filename").title = filename;
   $("#dimensions").textContent = "读取图片中";
@@ -203,10 +205,10 @@ async function load(file: File | null) {
 function openFile(file: File) {
   if (!file) return;
 
-  if (!["image/png", "image/jpeg"].includes(file.type) || file.size > 32000000)
+  if (!/^image\/(png|jpeg|webp|bmp|gif|avif)$/i.test(file.type))
     return note(
-      "请选择 PNG 或 JPEG",
-      "单张图片需小于 32 MB，且不超过 1600 万像素。",
+      "请选择常见图片格式",
+      "支持 PNG、JPEG、WEBP、BMP、GIF、AVIF（单张不超过 1600 万像素）。",
     );
   load(file);
 }
@@ -238,14 +240,8 @@ function imageCanvas(w: number, h: number) {
   return canvas;
 }
 async function inputFile() {
-  if (!source)
-    return new File(
-      [await (await fetch(img.src)).blob()],
-      $("#filename").textContent,
-      { type: "image/png" },
-    );
-  if (source.type === "image/png" && key !== "seal") return source;
-  // Composite transparency on white and normalize JPEG orientation for overlay alignment.
+  if (source && source.type === "image/png" && key !== "seal") return source;
+  // Composite transparency on white and normalize JPEG/WebP orientation for overlay alignment.
   const canvas = imageCanvas(img.naturalWidth, img.naturalHeight);
   const ctx = canvas.getContext("2d", { alpha: false })!;
   ctx.fillStyle = "white";
@@ -254,7 +250,7 @@ async function inputFile() {
   const png = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, "image/png"),
   );
-  if (!png || png.size > 32000000) throw Error("转换后的 PNG 超出大小限制");
+  if (!png) throw Error("无法转换为 PNG 图片");
   return new File([png], "input.png", { type: "image/png" });
 }
 run.onclick = async () => {
@@ -264,8 +260,6 @@ run.onclick = async () => {
     return;
   }
 
-  const requestedModel = key;
-  if (!await confirmModels(requestedModel) || requestedModel !== key) return;
   const task = new AbortController();
   job = task;
   run.textContent = "取消运行";
@@ -276,6 +270,8 @@ run.onclick = async () => {
   try {
     const file = await inputFile();
     if (job !== task) return;
+    if (key === "table" && !(await confirmModels("tableWithText", task.signal)))
+      throw new DOMException("已取消下载", "AbortError");
     const value = await recognize(file, key, task.signal, (p) => {
       if (job !== task) return;
       progressUI.update(p);
@@ -292,11 +288,13 @@ run.onclick = async () => {
     );
   } catch (e) {
     if (job === task) {
+      if ((e as Error).name === "AbortError")
+        return status("已取消，保留之前的结果");
       status("运行失败，可重试");
       note("模型运行失败", String((e as Error).message).slice(0, 300));
     }
   } finally {
-    if (job === task) stop();
+    if (job === task) stop(false);
   }
 };
 function rectangle([x, y, u, v]: number[]) {
@@ -691,16 +689,6 @@ function paint() {
     }
     result.append(node("h3", "LaTeX"), node("pre", text));
   } else {
-    if (key === "table")
-      result.append(
-        node(
-          "p",
-          "结构置信度 " +
-            percent((answer as { confidence: number }).confidence) +
-            (tab === "view" ? " · 单元格文字可复制" : " · 导出 HTML"),
-          "table-score",
-        ),
-      );
     drawRows();
   }
 }

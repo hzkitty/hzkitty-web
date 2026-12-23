@@ -11,6 +11,8 @@ export type Controller<K extends keyof typeof loaders> = Awaited<
 export function useWorkbench<K extends keyof typeof loaders>(kind: K) {
   const ref = useRef<Controller<K> | null>(null);
   useEffect(() => {
+    document.body.dataset.uiReady = "true";
+    document.dispatchEvent(new Event("ui-ready"));
     let active = true;
     loaders[kind]()
       .then(({ controller }) => {

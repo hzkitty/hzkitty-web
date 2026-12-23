@@ -246,3 +246,51 @@
   font-weight: 600;
   color: #20467b;
 }
+body[data-page="workbench"] #result .plain {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  font-size: clamp(14px, 2.35cqw, 18px);
+  padding-inline: clamp(12px, 4cqw, 48px);
+}
+#result .plain img {
+  max-width: 100%;
+  height: auto;
+}
+#result .plain :is(math, .katex, .katex-display) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+#result .plain table {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#result .plain :is(th, td) {
+  padding: clamp(3px, 1cqw, 9px);
+  white-space: normal;
+}
+#result .plain [data-ocr]:has(img).selected {
+  background: transparent;
+  outline: none;
+}
+#result .plain [data-ocr].selected img {
+  outline: 2px solid #6285ef;
+}
+.paper:not(.office),
+.paper img,
+.paper canvas,
+.plain img,
+.plain p:has(> img:only-child),
+.mini,
+#marks,
+#image,
+.original img,
+.reading img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+.paper span[data-layer="sample"].selected {
+  background: transparent;
+  outline: 2px solid #6285ef;
+}
