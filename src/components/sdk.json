@@ -2,7 +2,7 @@
   {
     "name": "Python",
     "path": "",
-    "install": "python -m pip install \"rapid-doc[cpu]==0.9.14\"",
+    "install": "python -m pip install \"rapid-doc[cpu]==0.9.15\"",
     "code": "from rapid_doc import RapidDoc\n\nengine = RapidDoc()\nresult = engine(\"input.pdf\", output_dir=\"output\")\nprint(result.markdown)"
   },
   {
