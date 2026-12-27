@@ -10,6 +10,7 @@ import { canShareFormula, confirmModels, isCached } from "./consent";
 import { $ } from "./dom";
 import { modelSpecs } from "./modelSpecs";
 import { recognize, pngFile } from "./recognition";
+import { inferPdfFormula } from "./inference";
 export function pageRange(pdf: boolean) {
   const input = $("#range").value.trim();
   if (!pdf || !input || input === "全部") return { first: 0 };
@@ -82,6 +83,7 @@ export async function documentPages(
   signal.throwIfAborted();
   const pages: Page[] = [];
   let documentResult: Pick<ParsedDoc, "middle_json" | "content_list_json" | "markdown"> | undefined;
+  let pdfFormulaUnavailable = false;
   const parallel =
     pdf &&
     (navigator.deviceMemory ?? 0) >= 8 &&
@@ -225,12 +227,27 @@ export async function documentPages(
     // Do not start two downloads when this is the first visit.
     const pair = !accelerate && parallel && navigator.hardwareConcurrency >= 16 &&
       (navigator.deviceMemory ?? 0) >= 16 &&
-      tasks.filter(task => task.kind === "formula").length >= 4 &&
+      tasks.filter(task => task.kind === "formula" && !task.pdfFormula).length >= 4 &&
       await confirmModels("formula", signal) && canShareFormula(signal);
-    async function run({ id, kind, order, tokens }: RegionRequest["tasks"][number], lane: number) {
+    async function run({ id, kind, order, tokens, pdfFormula }: RegionRequest["tasks"][number], lane: number) {
       signal.throwIfAborted();
       status("第 " + (index + 1) + " 页 · " + modelSpecs[kind][0]);
       try {
+        if (kind === "formula" && pdfFormula && !pdfFormulaUnavailable) {
+          try {
+            const pred = await inferPdfFormula(pdfFormula, signal, report);
+            if (pred?.ok && pred.latex) {
+              providers.add("RapidFormula-PDF wasm");
+              return { order, kind, value: [pred.latex] };
+            }
+          } catch (error) {
+            if ((error as Error).name === "AbortError") throw error;
+            signal.throwIfAborted();
+            pdfFormulaUnavailable = true;
+            diagnostics.push("RapidFormula-PDF 不可用，改用视觉公式识别");
+            console.warn("RapidFormula-PDF", error);
+          }
+        }
         const file = new File([assets.get(id)!], "region.png", {
           type: "image/png",
         });
@@ -257,7 +274,8 @@ export async function documentPages(
       }
     }
     for (let i = 0; i < tasks.length;) {
-      const width = pair && tasks[i].kind === "formula" && tasks[i + 1]?.kind === "formula" ? 2 : 1;
+      const width = pair && tasks[i].kind === "formula" && tasks[i + 1]?.kind === "formula"
+        && !tasks[i].pdfFormula && !tasks[i+1].pdfFormula ? 2 : 1;
       const batch = tasks.slice(i, i + width);
       i += width;
       for (const result of await Promise.all(batch.map(run))) {

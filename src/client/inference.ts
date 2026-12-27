@@ -5,6 +5,23 @@ let idleLayout: Worker | undefined;
 let engine: any;
 let engineGpu: string | undefined;
 const analyzers = new Map<string, any>();
+export async function inferPdfFormula(
+  pdfFormula: { nodes: unknown[]; bmps: Uint8Array },
+  signal: AbortSignal, onProgress: Report,
+) {
+  if (!await confirmModels("formula_pdf", signal))
+    throw new DOMException("已取消下载", "AbortError");
+  const sdk = await import(/* @vite-ignore */ new URL("/sdk/index.js", location.origin).href);
+  signal.throwIfAborted();
+  let entry = analyzers.get("formula_pdf");
+  if (!entry) {
+    entry = { analyzer: sdk.createImageAnalyzer() };
+    analyzers.set("formula_pdf", entry);
+  }
+  return entry.analyzer.analyzeImage(pdfFormula.bmps, "formula_pdf", {
+    signal, onProgress, pdfFormula,
+  });
+}
 function runLayout(file: File, signal: AbortSignal, report: Report) {
   return new Promise((resolve, reject) => {
     const worker = idleLayout ?? new Worker("/assets/layout-worker.js", { type: "module" });

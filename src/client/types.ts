@@ -46,6 +46,9 @@ export interface RegionRequest {
     kind: keyof typeof import("./modelSpecs").modelSpecs;
     id: string;
     region: string;
+    previous?: unknown;
+    bbox?: number[];
+    pdfFormula?: { nodes: unknown[]; bmps: Uint8Array };
     tokens?: TableInput["tokens"];
     order: number;
   }[];

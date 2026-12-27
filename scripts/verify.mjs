@@ -95,13 +95,17 @@ try {
   await page.fill("#range", "6");
   await page.click("#apply");
   assert.deepEqual(weights, []);
-  const approve = () => page.click('.model-consent [value="yes"]',{timeout:120000});
+  const approve = async () => {
+    const dialog = page.locator(".model-consent[open]");
+    await dialog.locator('[value="yes"]').click({timeout:120000});
+    await dialog.waitFor({state:"hidden"});
+  };
   await page.setInputFiles(
     "#file",
     resolve(repo, "demo/pdfs/示例1-论文模板.pdf"),
   );
   await approve(); // Layout
-  await approve(); // Formula, only after layout detects equations
+  await approve(); // RapidFormula-PDF, only after extracting eligible glyphs
   await page.waitForFunction(
     () => document.querySelectorAll("#result math").length === 5,
     null,
@@ -112,16 +116,17 @@ try {
   assert.equal(await page.locator("#result math:not([display])").count(), 1);
   assert.deepEqual(
     (await page.locator("#result mtext").allTextContents()).filter((s) =>
-      s.trim(),
+      /^\(2\.\d\)$/.test(s.trim()),
     ),
     ["(2.1)", "(2.2)", "(2.3)"],
   );
   const expected = await page.evaluate(async () => {
     const { default: manifest } = await import("/sdk/models.js");
-    return [manifest.layout, manifest.formula].map((m) => m.url);
+    return [manifest.layout, manifest.formula_pdf].map((m) => m.url);
   });
   for (const url of expected)
     assert(weights.includes(url), "未请求模型 " + url);
+  assert(!weights.some(url => url.endsWith("/rapid_formula_m.onnx")), "第 6 页不需要视觉回退");
   assert(
     weights.every((url) => new URL(url).origin === "https://www.modelscope.cn"),
   );

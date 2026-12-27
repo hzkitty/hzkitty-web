@@ -6,6 +6,7 @@ const sizes = {
   table: 43789130,
   table_head: 4194299,
   formula: 143920097,
+  formula_pdf: 25539455,
   seal: 4826518,
   orientation: 6783084,
 };
@@ -18,6 +19,7 @@ const tasks: Record<string, Role[]> = {
   seal: ["seal"],
   layout: ["layout"],
   formula: ["formula"],
+  formula_pdf: ["formula_pdf"],
   orientation: ["orientation"],
 };
 // Two PDF workers can request OCR at the same time. Share a decision only
@@ -83,7 +85,7 @@ async function ask(roles: Role[], signal: AbortSignal) {
   box.className = "model-consent";
   box.setAttribute("aria-labelledby", "consent-title");
   box.innerHTML = `<form method="dialog">
-      <h2 id="consent-title">下载识别模型？</h2>
+      <h2 id="consent-title">下载${roles.includes("formula_pdf") ? "电子版公式模型 RapidFormula-PDF" : roles.includes("formula") ? "视觉公式模型 RapidFormula-M" : "识别模型"}？</h2>
       <p>本次将按需从 ModelScope 下载模型，最多约 <strong>${mb} MB</strong>。建议使用 Wi-Fi。</p>
       <p>文件在本机解析。模型会尽量缓存在浏览器中，清理缓存后需要重新下载。</p>
       <div><button value="no" autofocus>取消</button><button value="yes">确认下载</button></div>

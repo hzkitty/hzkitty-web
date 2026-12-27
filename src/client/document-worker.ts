@@ -110,9 +110,16 @@ let ocrReady = false;
 let read: Awaited<ReturnType<typeof openOcr>> | undefined;
 const openPdf = async () => (await import("/sdk/pdf/pdf.mjs")).openPdf();
 let pdfRuntime: Awaited<ReturnType<typeof openPdf>>;
-self.onmessage = async ({
+// Do not create two ORT WebGPU sessions if the file arrives during prewarm.
+let queue = Promise.resolve();
+self.onmessage = (event) => {
+  queue = queue.then(() => handle(event)).catch(error => {
+    postMessage({ error: error.message || String(error) });
+  });
+};
+async function handle({
   data: { file, pdf, first, last, parallel, accelerate, settings, lane = 0, workerCount, finish, prewarm },
-}) => {
+}: MessageEvent) {
   let layout: Layout | undefined;
   let engine: ReturnType<typeof pdfRuntime.open> | undefined;
   try {
@@ -309,6 +316,27 @@ self.onmessage = async ({
         }));
         const began = performance.now();
         async function execute(tasks: RegionRequest["tasks"], assets: RegionRequest["assets"]) {
+          const candidates = tasks.filter(t => t.kind === "formula" && !t.previous);
+          if (engine && candidates.length && engine.method(index) === "txt") {
+            const regions = new Map(info.regions.map(r => [r.order, r.coordinate]));
+            const boxes = candidates.map(t => regions.get(t.order) ?? t.bbox);
+            if (boxes.every(b => b && b.length >= 4)) {
+              try {
+                const { meta, bmps } = engine.formulaRegions(index, boxes.map(b => b!.slice(0, 4)), info.width, info.height, true);
+                if (meta.born_digital) candidates.forEach((task, i) => {
+                  const region = meta.regions[i];
+                  if (!region || region.skip_reason || !region.nodes?.length) return;
+                  task.pdfFormula = {
+                    nodes: region.nodes,
+                    bmps: bmps.slice(region.bmp_offset, region.bmp_offset + region.bmp_len),
+                  };
+                });
+              } catch (error) {
+                diagnostics.push("PDF 字形提取失败，使用视觉识别");
+                console.warn("RapidFormula-PDF", index + 1, error);
+              }
+            }
+          }
           const { port1, port2 } = new MessageChannel();
           const result = new Promise<RegionResults>((resolve) => {
             port1.onmessage = ({ data }) => {
@@ -432,4 +460,4 @@ self.onmessage = async ({
     engine?.close();
     await layout?.release();
   }
-};
+}

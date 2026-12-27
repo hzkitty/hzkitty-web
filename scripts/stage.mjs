@@ -47,9 +47,13 @@ for (const [url, source] of routes) {
     }
   } else if (url === "/gpu/ort-wasm-simd-threaded.asyncify.mjs") {
     writeFileSync(dest, layoutBridge(readFileSync(source, "utf8"), version));
-  } else if (url === "/sdk/extras-worker.mjs" &&
-      createHash("sha256").update(readFileSync(source)).digest("hex") ===
-        "d675f0a1d317a9ce29eff4088cd55169467745140cf8fd41993f7b734b79e6e4") {
+  } else if (url === "/sdk/extras-worker.mjs") {
+    let patched = readFileSync(source, "utf8").replace(/\r\n/g, "\n");
+    const workerHash = createHash("sha256").update(patched).digest("hex");
+    if (![
+      "72ce00bf62b0e9592f05645a194dcc68f373eefc3586e5b75434ac0f235475a6",
+      "aa531b312b47fd978744a181d7c093543fe26d3ac3b2ee132d2609efddab3109",
+    ].includes(workerHash)) throw Error("Review formula acceleration for extras-worker " + workerHash);
     // Only the pinned website worker can use this layout of the formula model.
     const plan = readFileSync("scripts/formula-channels.json", "utf8");
     const code = readFileSync("scripts/formula-compact.mjs", "utf8");
@@ -60,7 +64,11 @@ for (const [url, source] of routes) {
     const f16Id = createHash("sha256").update(f16Plan).update(fp16Code).digest("hex").slice(0, 16);
     const f16File = "formula-fp16-" + f16Id + ".mjs";
     writeFileSync(join(dirname(dest), f16File), fp16Code + "\nexport const plan = " + f16Plan + ";\n");
-    const marker = "const session = gpu";
+    // The PDF formula decoder has a separate CPU session and must keep its own bytes.
+    const marker = `const session = gpu
+        ? await openFormula(ort, cpu, bytes, models.formula.sha256)
+        : await cpu.InferenceSession.create(bytes, { executionProviders: ["wasm"] });`;
+    if (patched.split(marker).length !== 2) throw Error("Unexpected formula session in extras-worker");
     const openFormulaOld = `async function openFormula(ort, cpu, bytes, hash) {
   const encoder = await ort.InferenceSession.create(gpuGraph("encoder", bytes, hash), {
     executionProviders: ["webgpu"],
@@ -98,21 +106,21 @@ for (const [url, source] of routes) {
     await encoder.release();
     throw error;
   }`;
-    let patched = readFileSync(source, "utf8").replace(/\r\n/g, "\n");
     if (!patched.includes(openFormulaOld)) throw Error("Unexpected extras-worker.mjs openFormula");
     patched = patched.replace(openFormulaOld, openFormulaNew);
-    patched = patched.replace(marker, `
-      let inputBytes = bytes;
+    patched = patched.replace(marker, `let inputBytes = bytes;
       if (!gpu && task === "formula" && models.formula.sha256 === "${JSON.parse(plan).sha}") {
         const patch = await import("./${file}").catch(() => null);
         if (patch) inputBytes = patch.compactFormula(bytes, models.formula.sha256, patch.plan);
       }
-      ${marker}`).replace("cpu.InferenceSession.create(bytes,", "cpu.InferenceSession.create(inputBytes,");
+      ${marker.replace("create(bytes,", "create(inputBytes,")}`);
     writeFileSync(dest, patched);
   } else if (url === "/sdk/models.js") {
     // The SDK resolves spec.filename against a base. Use its published absolute
     // URL so every worker shares the same SHA-256 checks and Cache Storage key.
     const { default: manifest } = await import(pathToFileURL(source).href);
+    if (!manifest.formula_pdf)
+      throw Error("请使用包含 RapidFormula-PDF 的 RapidDoc WASM SDK 构建网站");
     const models = {};
     for (const [role, spec] of Object.entries(manifest)) {
       const remote = new URL(spec.url);
