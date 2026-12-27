@@ -1,6 +1,7 @@
 ---
 import Demo from "../components/Demo.astro";
 import Install from "../components/Install.astro";
+import release from "../components/release.json";
 import rows from "../components/bench.json";
 import Site from "../layouts/Site.astro";
 import { repo } from "../client/icons";
@@ -23,7 +24,8 @@ import { repo } from "../client/icons";
       <dl>
         <dt>原生读取 Office</dt><dd>直接解析 Word、Excel 和 PowerPoint，无需安装 LibreOffice 或下载 OCR 模型。</dd>
         <dt>保留文档结构</dt><dd>按版面还原多栏阅读顺序，表格输出 HTML、公式输出 LaTeX，保留区域坐标。</dd>
-        <dt>多语言安装包</dt><dd>提供 Python、Rust、Node.js、Java 和 Go 绑定，共用同一套底层 Rust 解析引擎。</dd>
+        <dt>电子版公式加速</dt><dd>RapidFormula-PDF 优先利用 PDF 原生字形生成 LaTeX。图片公式、扫描页和低置信度结果自动交给 RapidFormula-M 识别。</dd>
+        <dt>单模型调用</dt><dd>可单独调用版面、OCR、表格、公式、印章和方向分类模型，支持单图与批量识别。<a href={repo+"/blob/main/docs/image-models.md"}>查看示例 ↗</a></dd>
         <dt>浏览器本地运行</dt><dd>文件留在本机、零上传；支持 WebGPU FP16 加速与离线缓存，自动兼容回退 CPU。</dd>
       </dl>
     </section>
@@ -31,7 +33,7 @@ import { repo } from "../client/icons";
     <Install />
     <section class="scores" id="benchmarks">
       <div class="heading"><h2>OmniDocBench v1.6</h2><a href={repo+"/tree/main/evaluation/omnidocbench"}>评测方法与来源 ↗</a></div>
-      <p>RapidDoc 使用官方 Notebook 对全部 1,651 页 PDF 自测。其他成绩取自各项目公开结果。</p>
+      <p>RapidDoc 使用默认配置解析全部 1,651 页 PDF，按官方 Notebook 评分。表中展示 Overall 最高的一组完整结果。其他项目成绩来自公开结果。 <span>RapidDoc · {release.engine}</span></p>
       <div class="scroll" tabindex="0" role="region" aria-label="完整评测对比">
         <table>
           <thead><tr>{["模型","方法","参数量","Overall ↑","Text Edit ↓","Formula CDM ↑","Table TEDS ↑","TEDS-S ↑","Read Order Edit ↓"].map(h=><th scope="col">{h}</th>)}</tr></thead>

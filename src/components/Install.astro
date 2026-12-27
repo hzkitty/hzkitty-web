@@ -1,12 +1,13 @@
 ---
 import { Code } from "astro:components";
+import release from "./release.json";
 import sdk from "./sdk.json";
 import { repo } from "../client/icons";
-const langs = ["python","rust","javascript","java","go"] as const;
-const files = ["parse.py","main.rs","parse.js","Main.java","main.go"];
+const langs = ["python","python","rust","javascript","java","go"] as const;
+const files = ["parse.py","parse.py","main.rs","parse.js","Main.java","main.go"];
 ---
 <section id="quickstart" class="install">
- <div class="heading"><h2>快速接入</h2><span>SDK 0.1.2</span></div>
+ <div class="heading"><h2>快速接入</h2><span>Python {release.python} · SDK {release.sdk}</span></div>
  <div class="editor">
   <div class="languages">
    {sdk.map((item,i)=><button aria-pressed={i===0}>{item.name}</button>)}
@@ -16,9 +17,10 @@ const files = ["parse.py","main.rs","parse.js","Main.java","main.go"];
    <Code code={item.install} lang={item.name==="Java"?"xml":"bash"} theme="github-light"/>
    <div class="toolrow"><strong>{files[i]}</strong><button>复制代码</button></div>
    <Code code={item.code} lang={langs[i]} theme="github-light"/>
-   <a href={repo+"/tree/main/"+item.path}>{item.name} 环境配置与完整示例 ↗</a>
+   <a href={item.path ? repo+"/tree/main/"+item.path : repo+"#readme"}>{item.name} 环境配置与完整示例 ↗</a>
   </div>)}
  </div>
+ <div class="caption"><a href={repo+"/releases/tag/sdk-v"+release.sdk}>C/C++ 六平台原生包 ↗</a><a href={repo+"/tree/main/bindings/wasm"}>浏览器 WASM（Alpha）↗</a></div>
 </section>
 <script>
  import { copyText } from "../client/documents";

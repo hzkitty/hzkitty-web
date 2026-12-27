@@ -23,6 +23,9 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
+    "sync:release": "node scripts/sync-release.mjs",
+    "check:release": "node scripts/sync-release.mjs --check",
+    "prebuild": "node scripts/sync-release.mjs --check-if-linked",
     "stage": "node scripts/stage.mjs",
     "dev": "npm run stage && astro dev --host 127.0.0.1 --port 4321",
     "build": "npm run stage && astro build && node scripts/check-assets.mjs",
